@@ -1,0 +1,1488 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Torneio de Flechas na Taberna — Chave & Resultados (Dupla Eliminação)</title>
+  <meta property="og:title" content="Torneio de Flechas na Taberna — Chave & Resultados">
+  <meta property="og:description" content="Acompanhe em tempo real a chave de Vencedores, Repescagem e resultados do Torneio de Flechas na Taberna!">
+  <meta property="og:type" content="website">
+
+  <!-- Ícone da Aplicação -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect width='120' height='120' rx='24' fill='%23020617'/%3E%3Cg transform='translate(2, 2) scale(0.97)' fill='%23ffffff'%3E%3Cpath d='M33 6 C49 11, 58 22, 63 32 C65 27, 66 22, 65 17 C72 26, 78 38, 89 45 C87 38, 83 31, 79 26 C87 34, 91 45, 91 56 C80 53, 69 45, 60 35 C50 24, 38 16, 26 17 C28 12, 32 10, 36 10 C35 8, 34 7, 33 6 Z'/%3E%3Cpath d='M23 23 C33 17, 46 22, 53 33 C45 29, 37 29, 31 34 C37 38, 39 45, 37 51 C30 46, 27 39, 28 32 C19 31, 11 32, 6 36 C11 29, 18 28, 26 28 C25 26, 24 24, 23 23 Z'/%3E%3Cpath d='M91 53 C96 40, 105 36, 113 39 C106 40, 100 45, 96 53 Z'/%3E%3Cpath d='M98 46 C105 43, 111 44, 116 48 C110 48, 103 50, 99 53 Z'/%3E%3Cpath fill-rule='evenodd' d='M64 64 L85 57 C90 61, 90 73, 83 80 L76 72 Z M80 62 C78 63, 78 66, 81 66 C83 65, 83 62, 80 62 Z'/%3E%3Cpath d='M67 73 L74 79 L72 114 L98 68 L101 70 L70 118 Z'/%3E%3Cpath d='M75 86 L78 96 L83 88 L79 91 Z'/%3E%3Cpath d='M41 34 C35 43, 35 54, 44 59 C54 63, 68 61, 82 56 C69 51, 56 44, 41 34 Z M43 38 C55 46, 66 52, 76 55 C65 59, 53 60, 45 56 C38 52, 38 44, 43 38 Z'/%3E%3Cpath d='M51 43 C48 48, 50 55, 57 56 C62 56, 65 53, 65 49 L59 47 C59 50, 56 51, 54 49 C53 47, 54 45, 55 44 Z'/%3E%3Cpath d='M93 54 C97 47, 106 47, 111 52 C105 56, 97 57, 93 54 Z M96 53 C99 54, 104 54, 108 51 C104 49, 98 49, 96 53 Z'/%3E%3Cpath d='M99 50 C98 52, 100 54, 102 53 C104 52, 104 50, 102 49 L101 51 Z'/%3E%3C/g%3E%3C/svg%3E">
+
+  <!-- Tailwind CSS e Fonte Inter -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+    @keyframes flashLiveBadge {
+      0%, 100% {
+        background-color: rgba(244, 63, 94, 0.25);
+        color: #fda4af;
+        box-shadow: 0 0 0 rgba(244, 63, 94, 0);
+        transform: scale(1);
+      }
+      50% {
+        background-color: #e11d48;
+        color: #ffffff;
+        box-shadow: 0 0 22px rgba(244, 63, 94, 0.9);
+        transform: scale(1.05);
+      }
+    }
+    @keyframes flashCardBorder {
+      0%, 100% {
+        border-color: rgba(245, 158, 11, 0.45);
+        box-shadow: 0 0 0 rgba(245, 158, 11, 0);
+      }
+      50% {
+        border-color: rgba(251, 191, 36, 0.95);
+        box-shadow: 0 0 24px rgba(245, 158, 11, 0.35);
+      }
+    }
+    .flash-live-badge {
+      animation: flashLiveBadge 1.4s ease-in-out infinite;
+    }
+    .flash-card-jogo {
+      animation: flashCardBorder 1.4s ease-in-out infinite;
+    }
+
+    /* Modo Smart TV */
+    body.tv-mode {
+      background: radial-gradient(circle at top, #06281e 0%, #020617 65%);
+    }
+    body.tv-mode .app-container {
+      max-width: 1580px !important;
+    }
+
+    /* Scrollbar da Chave de Emparceiramento */
+    .bracket-scroll::-webkit-scrollbar {
+      height: 8px;
+    }
+    .bracket-scroll::-webkit-scrollbar-track {
+      background: rgba(15, 23, 42, 0.7);
+      border-radius: 9999px;
+    }
+    .bracket-scroll::-webkit-scrollbar-thumb {
+      background: rgba(16, 185, 129, 0.45);
+      border-radius: 9999px;
+    }
+
+    /* Modo Smart Phone */
+    body.phone-mode {
+      background: #020617;
+    }
+    body.phone-mode .app-container {
+      max-width: 460px !important;
+    }
+    body.phone-mode .hide-on-phone {
+      display: none !important;
+    }
+    body.phone-mode #matches-grid {
+      grid-template-columns: repeat(1, minmax(0, 1fr)) !important;
+    }
+    body.phone-mode #live-match-card .grid {
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      justify-content: center !important;
+      text-align: center !important;
+      gap: 0.75rem !important;
+    }
+    body.phone-mode #live-p1-name,
+    body.phone-mode #live-p2-name {
+      text-align: center !important;
+      width: 100% !important;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-950 text-slate-100 flex flex-col pb-8">
+
+  <!-- Barra Superior de Controlo -->
+  <div id="top-bar" class="w-full bg-slate-900/95 border-b border-slate-800/80 backdrop-blur sticky top-0 z-40">
+    <div class="app-container w-full max-w-7xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-rose-500/20 border border-rose-500/40 text-xs font-extrabold text-rose-300">
+          <span class="w-2 h-2 rounded-full bg-rose-500 animate-ping"></span>
+          AO VIVO
+        </span>
+        <span id="tv-status-pill" class="hidden inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-amber-500 text-slate-950 border-2 border-amber-300 text-xs font-black tracking-wide shadow-lg shadow-amber-500/30">
+          📺 MODO SMART TV ATIVO
+        </span>
+        <span id="phone-status-pill" class="hidden inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-cyan-400 text-slate-950 border-2 border-cyan-200 text-xs font-black tracking-wide shadow-lg shadow-cyan-500/30">
+          📱 MODO SMART PHONE ATIVO
+        </span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button
+          type="button"
+          id="btn-toggle-tv"
+          class="px-3.5 py-1.5 rounded-full bg-cyan-500/20 border border-cyan-400/50 text-cyan-200 text-xs font-bold hover:bg-cyan-500/30 active:scale-95 transition"
+        >
+          📱 Mudar para Smart Phone
+        </button>
+        <button
+          type="button"
+          id="btn-abrir-admin"
+          class="hide-on-phone px-3.5 py-1.5 rounded-full bg-emerald-500 text-slate-950 text-xs font-extrabold shadow hover:bg-emerald-400 active:scale-95 transition"
+        >
+          ⚙️ Painel Admin
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cabeçalho Compacto -->
+  <header class="app-container w-full max-w-7xl mx-auto pt-4 pb-2 px-4">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <h1 class="text-xl sm:text-3xl font-black tracking-tight text-white">
+          🏹 Torneio de Flechas na Taberna
+        </h1>
+        <p id="sync-status-text" class="text-xs text-emerald-300/80 mt-0.5 font-medium">
+          Dupla Eliminação • Vencedores, Repescagem &amp; Grande Final em Tempo Real
+        </p>
+      </div>
+
+      <!-- Separadores Rápidos -->
+      <div class="flex flex-wrap items-center gap-1.5 bg-slate-900/90 p-1 rounded-full border border-slate-800">
+        <button
+          type="button"
+          data-view-filter="all"
+          class="view-filter-btn px-3 py-1.5 rounded-full bg-emerald-500 text-slate-950 text-xs font-black transition"
+        >
+          🏆 Tudo
+        </button>
+        <button
+          type="button"
+          data-view-filter="winners"
+          class="view-filter-btn px-3 py-1.5 rounded-full text-slate-300 hover:text-white text-xs font-bold transition"
+        >
+          🥇 Vencedores
+        </button>
+        <button
+          type="button"
+          data-view-filter="losers"
+          class="view-filter-btn px-3 py-1.5 rounded-full text-slate-300 hover:text-white text-xs font-bold transition"
+        >
+          🔁 Repescagem
+        </button>
+        <button
+          type="button"
+          data-view-filter="results"
+          class="view-filter-btn px-3 py-1.5 rounded-full text-slate-300 hover:text-white text-xs font-bold transition"
+        >
+          📊 Resultados
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Conteúdo Principal -->
+  <main class="app-container w-full max-w-7xl mx-auto px-4 mt-2 space-y-5 flex-1">
+
+    <!-- Secção 1: NA MÁQUINA / JOGO EM DESTAQUE -->
+    <section id="section-results-hero" class="rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-emerald-950/30 border-2 border-amber-500/50 p-4 sm:p-6 shadow-2xl text-center">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-800/80">
+        <span id="live-badge" class="flash-live-badge inline-flex items-center gap-2 px-4 py-1 rounded-full bg-rose-500/25 text-rose-200 text-xs sm:text-sm font-black uppercase tracking-wider">
+          🎯 NA MÁQUINA • POR JOGAR (Bo3)
+        </span>
+        <p id="live-phase-label" class="text-xs sm:text-sm font-extrabold uppercase tracking-widest text-amber-400">
+          Jogo #3 • Oitavos-de-Final
+        </p>
+        <div id="live-next-match-bar" class="text-xs font-bold text-amber-300">
+          <span>⏭️ Próximo: </span>
+          <span id="live-next-match-text" class="text-white">Jogo #7</span>
+        </div>
+      </div>
+
+      <!-- Placard Principal -->
+      <div id="live-match-card" class="mt-4 rounded-2xl border border-emerald-500/30 bg-slate-950/85 px-4 py-4 sm:px-8 sm:py-5">
+        <div class="grid grid-cols-1 md:grid-cols-11 items-center gap-3">
+          <div class="md:col-span-4 text-center">
+            <p id="live-p1-name" class="text-xl sm:text-3xl font-black text-emerald-300 leading-tight">
+              Francisco Arraiolos
+            </p>
+            <p id="live-p1-nick" class="text-xs sm:text-sm font-bold text-amber-300/90 mt-1">
+              "Chico das Palmeiras"
+            </p>
+          </div>
+
+          <div class="md:col-span-3 flex items-center justify-center gap-3 tabular-nums">
+            <div class="w-14 h-14 sm:w-20 sm:h-20 rounded-2xl bg-slate-900 border-2 border-emerald-500/40 flex items-center justify-center shadow-inner">
+              <span id="live-p1-score" class="text-3xl sm:text-5xl font-black text-white">0</span>
+            </div>
+            <span class="text-xl sm:text-2xl font-black text-amber-400">:</span>
+            <div class="w-14 h-14 sm:w-20 sm:h-20 rounded-2xl bg-slate-900 border-2 border-emerald-500/40 flex items-center justify-center shadow-inner">
+              <span id="live-p2-score" class="text-3xl sm:text-5xl font-black text-white">0</span>
+            </div>
+          </div>
+
+          <div class="md:col-span-4 text-center">
+            <p id="live-p2-name" class="text-xl sm:text-3xl font-black text-emerald-300 leading-tight">
+              Manuel Serralha
+            </p>
+            <p id="live-p2-nick" class="text-xs sm:text-sm font-bold text-amber-300/90 mt-1">
+              "Bebe dos Outros"
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Jogos prontos a disputar (Fila imediata) -->
+      <div id="ready-queue-bar" class="mt-4 pt-3 border-t border-slate-800/80 flex flex-wrap items-center justify-center gap-2 text-xs"></div>
+    </section>
+
+    <!-- Secção 2: CHAVE DE VENCEDORES -->
+    <section id="section-winners-bracket" class="rounded-3xl bg-slate-900/95 border border-emerald-500/30 p-4 sm:p-6 shadow-2xl">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-800">
+        <div>
+          <h2 class="text-base sm:text-xl font-black text-white">🥇 Chave de Vencedores &amp; Grande Final</h2>
+          <p class="text-xs text-slate-400">Oitavos-de-Final → Quartos-de-Final → Meias-Finais → Final Vencedores → Grande Final</p>
+        </div>
+        <div id="champion-banner" class="hidden px-3.5 py-1.5 rounded-full bg-amber-400 text-slate-950 text-xs font-black shadow-lg">
+          🏆 CAMPEÃO: <span id="champion-name">—</span>
+        </div>
+      </div>
+
+      <div class="bracket-scroll mt-4 overflow-x-auto pb-2">
+        <div id="winners-bracket" class="min-w-[1220px] grid grid-cols-5 gap-3.5 items-stretch"></div>
+      </div>
+    </section>
+
+    <!-- Secção 3: CHAVE DE REPESCAGEM (1 DERROTA) -->
+    <section id="section-losers-bracket" class="rounded-3xl bg-slate-900/95 border border-amber-500/30 p-4 sm:p-6 shadow-2xl">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-800">
+        <div>
+          <h2 class="text-base sm:text-xl font-black text-amber-300">🔁 Chave de Repescagem (1 Derrota)</h2>
+          <p class="text-xs text-slate-400">Repescagem R1 → R2 → R3 → R4 → R5 → Final Repescagem (#29)</p>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/30 text-[11px] font-bold text-amber-200">
+          Vencedor do #29 avança para a Grande Final (#30)
+        </span>
+      </div>
+
+      <div class="bracket-scroll mt-4 overflow-x-auto pb-2">
+        <div id="losers-bracket" class="min-w-[1440px] grid grid-cols-6 gap-3 items-stretch"></div>
+      </div>
+    </section>
+
+    <!-- Secção 4: LISTA DE TODOS OS JOGOS (30 ENCONTROS) -->
+    <section id="section-results-list" class="rounded-3xl bg-slate-900/90 border border-emerald-500/25 p-4 sm:p-6 shadow-2xl">
+      <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-800">
+        <div>
+          <h2 class="text-base sm:text-xl font-black text-white">📊 Todos os Jogos (#1 a #30)</h2>
+          <p class="text-xs text-slate-400">Placard atualizado de todos os encontros (Bo3)</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 text-[11px]">
+          <span class="px-2.5 py-1 rounded-full bg-rose-500/20 text-rose-300 font-bold">🎯 Na máquina</span>
+          <span class="px-2.5 py-1 rounded-full bg-cyan-500/20 text-cyan-300 font-bold">🟢 Pronto a jogar</span>
+          <span class="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 font-bold">✅ Registado</span>
+          <span class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-400 font-bold">⏳ Aguarda</span>
+        </div>
+      </div>
+
+      <div id="matches-grid" class="mt-4 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+    </section>
+
+  </main>
+
+  <!-- MODAL DO PAINEL DE ADMINISTRADOR -->
+  <div
+    id="modal-admin"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-slate-950/90 backdrop-blur-md overflow-y-auto"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="w-full max-w-2xl rounded-3xl bg-slate-900 border border-emerald-500/40 p-5 sm:p-7 shadow-2xl my-auto">
+      <div class="flex items-center justify-between pb-4 border-b border-slate-800">
+        <div>
+          <h3 class="text-lg sm:text-xl font-black text-emerald-400">⚙️ Painel do Administrador</h3>
+          <p class="text-xs text-slate-400">Selecione o jogo (#1 a #30), atualize o resultado e sincronize em tempo real</p>
+        </div>
+        <button
+          type="button"
+          id="btn-fechar-admin"
+          class="px-3.5 py-1.5 rounded-full bg-slate-800 text-slate-200 text-xs font-bold hover:bg-slate-700"
+        >
+          Fechar ✕
+        </button>
+      </div>
+
+      <!-- Passo de PIN -->
+      <div id="admin-lock-screen" class="py-6 text-center space-y-4">
+        <p class="text-sm text-slate-300">Introduza o PIN de Administrador para gerir os resultados <span class="text-slate-400 text-xs">(PIN padrão: <strong class="text-emerald-300">1234</strong>)</span></p>
+        <div class="flex items-center justify-center gap-2 max-w-xs mx-auto">
+          <input
+            type="password"
+            id="admin-pin-input"
+            maxlength="8"
+            placeholder="PIN"
+            class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-center text-white font-bold tracking-widest focus:outline-none focus:border-emerald-400"
+          >
+          <button
+            type="button"
+            id="btn-desbloquear-admin"
+            class="px-5 py-2.5 rounded-xl bg-emerald-500 text-slate-950 font-extrabold text-xs hover:bg-emerald-400 transition shrink-0"
+          >
+            Entrar
+          </button>
+        </div>
+        <p id="admin-pin-error" class="hidden text-xs text-rose-400 font-semibold">PIN incorreto. Tente novamente.</p>
+      </div>
+
+      <!-- Área de Gestão de Jogos -->
+      <div id="admin-controls" class="hidden pt-4 space-y-5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <button
+            type="button"
+            id="btn-quick-live"
+            class="px-3.5 py-2.5 rounded-xl bg-rose-500/20 border border-rose-500/40 text-left hover:bg-rose-500/30 transition"
+          >
+            <span class="block text-[10px] font-black uppercase tracking-wider text-rose-300">🎯 Jogo na Máquina</span>
+            <span id="quick-live-label" class="block text-xs font-bold text-white truncate mt-0.5">Jogo #3</span>
+          </button>
+          <button
+            type="button"
+            id="btn-quick-next"
+            class="px-3.5 py-2.5 rounded-xl bg-amber-500/20 border border-amber-500/40 text-left hover:bg-amber-500/30 transition"
+          >
+            <span class="block text-[10px] font-black uppercase tracking-wider text-amber-300">⏭️ Próximo Jogo Pronto</span>
+            <span id="quick-next-label" class="block text-xs font-bold text-white truncate mt-0.5">Jogo #7</span>
+          </button>
+        </div>
+
+        <div>
+          <label for="admin-select-match" class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-1.5">
+            1. Selecionar Jogo (#1 a #30)
+          </label>
+          <select
+            id="admin-select-match"
+            class="w-full px-4 py-3 rounded-xl bg-slate-950 border border-slate-700 text-sm font-bold text-white focus:outline-none focus:border-emerald-400"
+          ></select>
+        </div>
+
+        <div class="rounded-2xl bg-slate-950/80 border border-slate-800 p-4 space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="space-y-2">
+              <label class="block text-[11px] font-bold text-emerald-400 uppercase">Jogador 1</label>
+              <input
+                type="text"
+                id="admin-p1-name"
+                placeholder="Nome"
+                class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-sm font-semibold text-white"
+              >
+              <input
+                type="text"
+                id="admin-p1-nick"
+                placeholder="Alcunha"
+                class="w-full px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-800 text-xs text-amber-300"
+              >
+              <div class="flex items-center gap-2">
+                <button type="button" data-score="p1" data-delta="-1" class="score-step-btn w-10 h-10 rounded-xl bg-slate-800 hover:bg-slate-700 font-black text-lg">-</button>
+                <input
+                  type="number"
+                  id="admin-p1-score"
+                  min="0"
+                  max="99"
+                  class="w-full h-10 rounded-xl bg-slate-900 border border-emerald-500/40 text-center text-xl font-black text-white tabular-nums"
+                >
+                <button type="button" data-score="p1" data-delta="1" class="score-step-btn w-10 h-10 rounded-xl bg-emerald-600/30 border border-emerald-500/40 hover:bg-emerald-600/50 text-emerald-200 font-black text-lg">+</button>
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <label class="block text-[11px] font-bold text-emerald-400 uppercase">Jogador 2</label>
+              <input
+                type="text"
+                id="admin-p2-name"
+                placeholder="Nome"
+                class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-700 text-sm font-semibold text-white"
+              >
+              <input
+                type="text"
+                id="admin-p2-nick"
+                placeholder="Alcunha"
+                class="w-full px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-800 text-xs text-amber-300"
+              >
+              <div class="flex items-center gap-2">
+                <button type="button" data-score="p2" data-delta="-1" class="score-step-btn w-10 h-10 rounded-xl bg-slate-800 hover:bg-slate-700 font-black text-lg">-</button>
+                <input
+                  type="number"
+                  id="admin-p2-score"
+                  min="0"
+                  max="99"
+                  class="w-full h-10 rounded-xl bg-slate-900 border border-emerald-500/40 text-center text-xl font-black text-white tabular-nums"
+                >
+                <button type="button" data-score="p2" data-delta="1" class="score-step-btn w-10 h-10 rounded-xl bg-emerald-600/30 border border-emerald-500/40 hover:bg-emerald-600/50 text-emerald-200 font-black text-lg">+</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+            <div>
+              <label for="admin-status" class="block text-[11px] font-bold text-slate-400 uppercase mb-1">Estado do Jogo</label>
+              <select
+                id="admin-status"
+                class="w-full px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs font-bold text-white"
+              >
+                <option value="live">🎯 Na máquina (Destaque Principal)</option>
+                <option value="ready">🟢 Por jogar · Bo3 (Pronto a disputar)</option>
+                <option value="finished">✅ Registado (Resultado Final)</option>
+                <option value="waiting">⏳ Aguarda (A definir)</option>
+              </select>
+            </div>
+            <div>
+              <label for="admin-note" class="block text-[11px] font-bold text-slate-400 uppercase mb-1">Observação</label>
+              <input
+                type="text"
+                id="admin-note"
+                class="w-full px-3 py-2.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-white"
+              >
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <button
+            type="button"
+            id="btn-guardar-jogo"
+            class="w-full sm:w-auto px-6 py-3 rounded-2xl bg-emerald-500 text-slate-950 font-black text-sm shadow-lg hover:bg-emerald-400 active:scale-95 transition"
+          >
+            💾 Guardar Resultado &amp; Avançar Chave
+          </button>
+          <button
+            type="button"
+            id="btn-reset-torneio"
+            class="px-4 py-2.5 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-300 text-xs font-bold hover:bg-rose-500/25 transition"
+          >
+            🔄 Repor Estado Atual do Sorteio
+          </button>
+        </div>
+
+        <div class="rounded-xl bg-slate-950 border border-slate-800 p-3 space-y-2">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <p id="tv-link-mode-label" class="text-[11px] font-bold text-cyan-300">Ligação Smart Phone (Ao Vivo):</p>
+            <div class="flex items-center gap-1.5">
+              <button
+                type="button"
+                id="btn-link-mode-phone"
+                class="px-2.5 py-1 rounded-lg bg-cyan-400 text-slate-950 text-[11px] font-black transition"
+              >
+                📱 Smart Phone
+              </button>
+              <button
+                type="button"
+                id="btn-link-mode-tv"
+                class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 text-[11px] font-bold transition"
+              >
+                📺 Smart TV
+              </button>
+              <button
+                type="button"
+                id="btn-link-mode-home"
+                class="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 text-[11px] font-bold transition"
+              >
+                🏠 Início
+              </button>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <input
+              type="text"
+              id="tv-share-url-input"
+              readonly
+              class="w-full px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-700 text-[11px] text-slate-300 font-mono"
+            >
+            <button
+              type="button"
+              id="btn-copy-url-field"
+              class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold text-white shrink-0"
+            >
+              Copiar
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast / Notificação Flutuante -->
+  <div
+    id="toast-msg"
+    class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-2xl bg-emerald-500 text-slate-950 text-xs font-extrabold shadow-2xl"
+  >
+    Guardado com sucesso!
+  </div>
+
+  <!-- Firebase Realtime Database (compat SDK para simplicidade estática no GitHub Pages) -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"></script>
+
+  <script>
+    const STORAGE_KEY = 'torneio_flechas_taberna_dupla_v2';
+    const ADMIN_PIN = '1234';
+
+    // Configuração Firebase Realtime Database do Torneio de Flechas na Taberna
+    const FIREBASE_CONFIG = {
+      apiKey: 'AIzaSyD6_wm3W6sYFmXy32dpA8k4CUFz_MDAksc',
+      databaseURL: 'https://torneio-flechas-taberna-default-rtdb.europe-west1.firebasedatabase.app'
+    };
+    const FIREBASE_DB_PATH = 'torneio_flechas_taberna/matches';
+
+    // Lista oficial dos 16 jogadores com alcunhas
+    const PLAYERS = [
+      { id: '01', name: 'Paulo Proença "Pai"', nick: '"Dupla Zero"' },
+      { id: '02', name: 'Paulo Proença "Filho"', nick: '"Setas de Fogo"' },
+      { id: '03', name: 'Lécio Bragança', nick: '"O Calmo"' },
+      { id: '04', name: 'Tiago Bragança', nick: '"Tripla Um"' },
+      { id: '05', name: 'João Rosado', nick: '"O Fininho"' },
+      { id: '06', name: 'Susana Rosado', nick: '"A Precisa"' },
+      { id: '07', name: 'Manuel Serralha', nick: '"Bebe dos Outros"' },
+      { id: '08', name: 'Artur Maçarico', nick: '"Flecha Dourada"' },
+      { id: '09', name: 'Roberto (Dono da Taberna)', nick: '"Mão de Ferro"' },
+      { id: '10', name: 'Rui Rosado', nick: '"O Relâmpago"' },
+      { id: '11', name: 'Francisco Arraiolos', nick: '"Chico das Palmeiras"' },
+      { id: '12', name: 'José Lopes (Zé Ave)', nick: '"Armando Insónias"' },
+      { id: '13', name: 'Raquel Bragança', nick: '"Rainha do Alvo"' },
+      { id: '14', name: 'Vinicius Zuca', nick: '"O Olho de Bull"' },
+      { id: '15', name: 'Tiago Malaquias', nick: '"O Tubarão"' },
+      { id: '16', name: 'Tiago Mendes', nick: '"O Canhoto"' }
+    ];
+
+    // Estado oficial do sorteio e resultados já registados (#1 a #30)
+    const DEFAULT_MATCHES = [
+      // CHAVE DE VENCEDORES — Oitavos-de-Final (#1 a #8)
+      { id: 1, bracket: 'winners', phase: 'Oitavos-de-Final', p1: 'Tiago Bragança', n1: '"Tripla Um"', p2: 'Paulo Proença "Pai"', n2: '"Dupla Zero"', s1: 0, s2: 2, status: 'finished', note: 'Registado' },
+      { id: 2, bracket: 'winners', phase: 'Oitavos-de-Final', p1: 'Lécio Bragança', n1: '"O Calmo"', p2: 'Paulo Proença "Filho"', n2: '"Setas de Fogo"', s1: 0, s2: 2, status: 'finished', note: 'Registado' },
+      { id: 3, bracket: 'winners', phase: 'Oitavos-de-Final', p1: 'Francisco Arraiolos', n1: '"Chico das Palmeiras"', p2: 'Manuel Serralha', n2: '"Bebe dos Outros"', s1: 0, s2: 0, status: 'live', note: 'Na máquina · Por jogar · Bo3' },
+      { id: 4, bracket: 'winners', phase: 'Oitavos-de-Final', p1: 'Raquel Bragança', n1: '"Rainha do Alvo"', p2: 'Artur Maçarico', n2: '"Flecha Dourada"', s1: 0, s2: 2, status: 'finished', note: 'Registado' },
+      { id: 5, bracket: 'winners', phase: 'Oitavos-de-Final', p1: 'José Lopes (Zé Ave)', n1: '"Armando Insónias"', p2: 'Susana Rosado', n2: '"A Precisa"', s1: 0, s2: 2, status: 'finished', note: 'Registado' },
+      { id: 6, bracket: 'winners', phase: 'Oitavos-de-Final', p1: 'Rui Rosado', n1: '"O Relâmpago"', p2: 'Vinicius Zuca', n2: '"O Olho de Bull"', s1: 0, s2: 2, status: 'finished', note: 'Registado' },
+      { id: 7, bracket: 'winners', phase: 'Oitavos-de-Final', p1: 'João Rosado', n1: '"O Fininho"', p2: 'Tiago Mendes', n2: '"O Canhoto"', s1: 0, s2: 0, status: 'ready', note: 'Por jogar · Bo3' },
+      { id: 8, bracket: 'winners', phase: 'Oitavos-de-Final', p1: 'Tiago Malaquias', n1: '"O Tubarão"', p2: 'Roberto (Dono da Taberna)', n2: '"Mão de Ferro"', s1: 0, s2: 2, status: 'finished', note: 'Registado' },
+
+      // CHAVE DE VENCEDORES — Quartos-de-Final (#13 a #16)
+      { id: 13, bracket: 'winners', phase: 'Quartos-de-Final', p1: 'Paulo Proença "Pai"', n1: '"Dupla Zero"', p2: 'Paulo Proença "Filho"', n2: '"Setas de Fogo"', s1: 2, s2: 1, status: 'finished', note: 'Registado' },
+      { id: 14, bracket: 'winners', phase: 'Quartos-de-Final', p1: 'A definir', n1: 'Vencedor #3', p2: 'Artur Maçarico', n2: '"Flecha Dourada"', s1: 0, s2: 0, status: 'waiting', note: 'Aguarda' },
+      { id: 15, bracket: 'winners', phase: 'Quartos-de-Final', p1: 'Susana Rosado', n1: '"A Precisa"', p2: 'Vinicius Zuca', n2: '"O Olho de Bull"', s1: 0, s2: 0, status: 'ready', note: 'Por jogar · Bo3' },
+      { id: 16, bracket: 'winners', phase: 'Quartos-de-Final', p1: 'A definir', n1: 'Vencedor #7', p2: 'Roberto (Dono da Taberna)', n2: '"Mão de Ferro"', s1: 0, s2: 0, status: 'waiting', note: 'Aguarda' },
+
+      // CHAVE DE VENCEDORES — Meias-Finais (#23 e #24)
+      { id: 23, bracket: 'winners', phase: 'Meias-Finais', p1: 'Paulo Proença "Pai"', n1: '"Dupla Zero"', p2: 'A definir', n2: 'Vencedor #14', s1: 0, s2: 0, status: 'waiting', note: 'Aguarda' },
+      { id: 24, bracket: 'winners', phase: 'Meias-Finais', p1: 'A definir', n1: 'Vencedor #15', p2: 'A definir', n2: 'Vencedor #16', s1: 0, s2: 0, status: 'waiting', note: 'Aguarda' },
+
+      // FINAL VENCEDORES (#28)
+      { id: 28, bracket: 'winners', phase: 'Final Vencedores', p1: 'A definir', n1: 'Vencedor #23', p2: 'A definir', n2: 'Vencedor #24', s1: 0, s2: 0, status: 'waiting', note: 'Aguarda' },
+
+      // CHAVE DE REPESCAGEM (1 DERROTA) — Repescagem R1 (#9 a #12)
+      { id: 9, bracket: 'losers', phase: 'Repescagem R1', p1: 'Tiago Bragança', n1: '"Tripla Um"', p2: 'Lécio Bragança', n2: '"O Calmo"', s1: 0, s2: 0, status: 'ready', note: 'Por jogar · Bo3' },
+      { id: 10, bracket: 'losers', phase: 'Repescagem R1', p1: 'A definir', n1: 'Derrotado #3', p2: 'Raquel Bragança', n2: '"Rainha do Alvo"', s1: 0, s2: 0, status: 'waiting', note: 'Aguarda' },
+      { id: 11, bracket: 'losers', phase: 'Repescagem R1', p1: 'José Lopes (Zé Ave)', n1: '"Armando Insónias"', p2: 'Rui Rosado', n2: '"O Relâmpago"', s1: 0, s2: 0, status: 'ready', note: 'Por jogar · Bo3' },
+      { id: 12, bracket: 'losers', phase: 'Repescagem R1', p1: 'A definir', n1: 'Derrotado #7', p2: 'Tiago Malaquias', n2: '"O Tubarão"', s1: 0, s2: 0, status: 'waiting', note: 'Aguarda' },
+
+      // REPESCAGEM R2 (#17 a #20)
+      { id: 17, bracket: 'losers', phase: 'Repescagem R2', p1: 'A definir', n1: 'Vencedor #9', p2: 'A definir', n2: 'Derrotado #16', s1: 0, s2: 0, status: 'waiting', note: 'Aguarda' },
+      { id: 18, bracket: 'losers', phase: 'Repescagem R2', p1: 'A definir', n1: 'Vencedor #10', p2: 'A definir', n2: 'Derrotado #15', s1: 0, s2: 0, status: 'waiting', note: 'Aguarda' },
+      { id: 19, bracket: 'losers', phase: 'Repescagem R2', p1: 'A definir', n1: 'Vencedor #11', p2: 'A definir', n2: 'Derrotado #14', s1: 0, s2: 0, status: 'waiting', note: 'Aguarda' },
+      { id: 20, bracket: 'losers', phase: 'Repescagem R2', p1: 'A definir', n1: 'Vencedor #12', p2: 'Paulo Proença "Filho"', n2: '"Setas de Fogo"', s1: 0, s2: 0, status: 'waiting', note: 'Aguarda' },
+
+      // REPESCAGEM R3 (#21 e #22)
+      { id: 21, bracket: 'losers', phase: 'Repescagem R3', p1: 'A definir', n1: 'Vencedor #17', p2: 'A definir', n2: 'Vencedor #18', s1: 0, s2: 0, status: 'waiting', note: 'Aguarda' },
+      { id: 22, bracket: 'losers', phase: 'Repescagem R3', p1: 'A definir', n1: 'Vencedor #19', p2: 'A definir', n2: 'Vencedor #20', s1: 0, s2: 0, status: 'waiting', note: 'Aguarda' },
+
+      // REPESCAGEM R4 (#25 e #26)
+      { id: 25, bracket: 'losers', phase: 'Repescagem R4', p1: 'A definir', n1: 'Vencedor #21', p2: 'A definir', n2: 'Derrotado #24', s1: 0, s2: 0, status: 'waiting', note: 'Aguarda' },
+      { id: 26, bracket: 'losers', phase: 'Repescagem R4', p1: 'A definir', n1: 'Vencedor #22', p2: 'A definir', n2: 'Derrotado #23', s1: 0, s2: 0, status: 'waiting', note: 'Aguarda' },
+
+      // REPESCAGEM R5 (#27)
+      { id: 27, bracket: 'losers', phase: 'Repescagem R5', p1: 'A definir', n1: 'Vencedor #25', p2: 'A definir', n2: 'Vencedor #26', s1: 0, s2: 0, status: 'waiting', note: 'Aguarda' },
+
+      // FINAL REPESCAGEM (#29)
+      { id: 29, bracket: 'losers', phase: 'Final Repescagem', p1: 'A definir', n1: 'Vencedor #27', p2: 'A definir', n2: 'Derrotado #28', s1: 0, s2: 0, status: 'waiting', note: 'Aguarda' },
+
+      // GRANDE FINAL (#30)
+      { id: 30, bracket: 'final', phase: 'Grande Final', p1: 'A definir', n1: 'Vencedor #28', p2: 'A definir', n2: 'Vencedor #29', s1: 0, s2: 0, status: 'waiting', note: 'Grande Final' }
+    ];
+
+    // Progressão automática de Vencedores e Derrotados na Dupla Eliminação
+    const PROGRESSION_MAP = {
+      1:  { win: { id: 13, slot: 'p1', nickSlot: 'n1' }, lose: { id: 9,  slot: 'p1', nickSlot: 'n1' } },
+      2:  { win: { id: 13, slot: 'p2', nickSlot: 'n2' }, lose: { id: 9,  slot: 'p2', nickSlot: 'n2' } },
+      3:  { win: { id: 14, slot: 'p1', nickSlot: 'n1' }, lose: { id: 10, slot: 'p1', nickSlot: 'n1' } },
+      4:  { win: { id: 14, slot: 'p2', nickSlot: 'n2' }, lose: { id: 10, slot: 'p2', nickSlot: 'n2' } },
+      5:  { win: { id: 15, slot: 'p1', nickSlot: 'n1' }, lose: { id: 11, slot: 'p1', nickSlot: 'n1' } },
+      6:  { win: { id: 15, slot: 'p2', nickSlot: 'n2' }, lose: { id: 11, slot: 'p2', nickSlot: 'n2' } },
+      7:  { win: { id: 16, slot: 'p1', nickSlot: 'n1' }, lose: { id: 12, slot: 'p1', nickSlot: 'n1' } },
+      8:  { win: { id: 16, slot: 'p2', nickSlot: 'n2' }, lose: { id: 12, slot: 'p2', nickSlot: 'n2' } },
+      13: { win: { id: 23, slot: 'p1', nickSlot: 'n1' }, lose: { id: 20, slot: 'p2', nickSlot: 'n2' } },
+      14: { win: { id: 23, slot: 'p2', nickSlot: 'n2' }, lose: { id: 19, slot: 'p2', nickSlot: 'n2' } },
+      15: { win: { id: 24, slot: 'p1', nickSlot: 'n1' }, lose: { id: 18, slot: 'p2', nickSlot: 'n2' } },
+      16: { win: { id: 24, slot: 'p2', nickSlot: 'n2' }, lose: { id: 17, slot: 'p2', nickSlot: 'n2' } },
+      23: { win: { id: 28, slot: 'p1', nickSlot: 'n1' }, lose: { id: 26, slot: 'p2', nickSlot: 'n2' } },
+      24: { win: { id: 28, slot: 'p2', nickSlot: 'n2' }, lose: { id: 25, slot: 'p2', nickSlot: 'n2' } },
+      28: { win: { id: 30, slot: 'p1', nickSlot: 'n1' }, lose: { id: 29, slot: 'p2', nickSlot: 'n2' } },
+      9:  { win: { id: 17, slot: 'p1', nickSlot: 'n1' } },
+      10: { win: { id: 18, slot: 'p1', nickSlot: 'n1' } },
+      11: { win: { id: 19, slot: 'p1', nickSlot: 'n1' } },
+      12: { win: { id: 20, slot: 'p1', nickSlot: 'n1' } },
+      17: { win: { id: 21, slot: 'p1', nickSlot: 'n1' } },
+      18: { win: { id: 21, slot: 'p2', nickSlot: 'n2' } },
+      19: { win: { id: 22, slot: 'p1', nickSlot: 'n1' } },
+      20: { win: { id: 22, slot: 'p2', nickSlot: 'n2' } },
+      21: { win: { id: 25, slot: 'p1', nickSlot: 'n1' } },
+      22: { win: { id: 26, slot: 'p1', nickSlot: 'n1' } },
+      25: { win: { id: 27, slot: 'p1', nickSlot: 'n1' } },
+      26: { win: { id: 27, slot: 'p2', nickSlot: 'n2' } },
+      27: { win: { id: 29, slot: 'p1', nickSlot: 'n1' } },
+      29: { win: { id: 30, slot: 'p2', nickSlot: 'n2' } }
+    };
+
+    let matches = JSON.parse(JSON.stringify(DEFAULT_MATCHES));
+    let isAdminUnlocked = false;
+    let isTvMode = true;
+    let selectedLinkTarget = 'phone';
+    let activeViewFilter = 'all';
+    let dbRef = null;
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function findPlayerNick(name) {
+      const found = PLAYERS.find((p) => p.name.toLowerCase() === String(name || '').trim().toLowerCase());
+      return found ? found.nick : '';
+    }
+
+    function setSyncStatus(text, isOnline = false) {
+      const el = document.getElementById('sync-status-text');
+      if (!el) return;
+      el.textContent = text;
+      el.className = isOnline
+        ? 'text-xs text-emerald-300 mt-0.5 font-semibold'
+        : 'text-xs text-amber-300/90 mt-0.5 font-medium';
+    }
+
+    function hasFirebaseConfig() {
+      return Boolean(FIREBASE_CONFIG.databaseURL && FIREBASE_CONFIG.databaseURL.trim().length > 0);
+    }
+
+    function normalizeMatches(rawList) {
+      const byId = new Map();
+      rawList.forEach((item) => {
+        if (item && typeof item.id !== 'undefined') {
+          byId.set(Number(item.id), item);
+        }
+      });
+
+      return DEFAULT_MATCHES.map((def) => {
+        const existing = byId.get(def.id);
+        if (!existing) return { ...def };
+        return {
+          ...def,
+          ...existing,
+          n1: existing.n1 !== undefined ? existing.n1 : (findPlayerNick(existing.p1) || def.n1),
+          n2: existing.n2 !== undefined ? existing.n2 : (findPlayerNick(existing.p2) || def.n2)
+        };
+      });
+    }
+
+    function initFirebaseSync() {
+      if (!hasFirebaseConfig() || !window.firebase) {
+        setSyncStatus('Modo local ativo — sem ligação ao Firebase', false);
+        return;
+      }
+
+      try {
+        if (!firebase.apps.length) {
+          firebase.initializeApp(FIREBASE_CONFIG);
+        }
+        dbRef = firebase.database().ref(FIREBASE_DB_PATH);
+
+        dbRef.on('value', (snapshot) => {
+          const val = snapshot.val();
+          const list = Array.isArray(val)
+            ? val.filter(Boolean)
+            : (val && typeof val === 'object' ? Object.values(val).filter(Boolean) : []);
+
+          // Verifica se o Firebase já tem a estrutura de 30 jogos deste torneio
+          const hasBracket30 = list.some((m) => Number(m.id) >= 16);
+
+          if (hasBracket30) {
+            matches = normalizeMatches(list);
+            saveLocalState();
+            renderUI();
+            if (isAdminUnlocked) {
+              populateAdminSelect();
+              updateTvShareLinks();
+            }
+          } else {
+            // Atualiza o Firebase com o sorteio oficial de 30 jogos
+            dbRef.set(matches);
+          }
+          setSyncStatus('Sincronizado em tempo real com Firebase (todos os dispositivos)', true);
+        }, (err) => {
+          console.error('Erro Firebase:', err);
+          setSyncStatus('Sem ligação ao Firebase — verifique as regras da base de dados ou a rede', false);
+        });
+      } catch (e) {
+        console.error('Falha ao iniciar Firebase:', e);
+        setSyncStatus('Erro na configuração do Firebase — a usar dados locais', false);
+      }
+    }
+
+    function setViewFilter(filter) {
+      activeViewFilter = filter;
+      const heroSec = document.getElementById('section-results-hero');
+      const winnersSec = document.getElementById('section-winners-bracket');
+      const losersSec = document.getElementById('section-losers-bracket');
+      const resultsSec = document.getElementById('section-results-list');
+
+      heroSec?.classList.remove('hidden');
+      if (filter === 'winners') {
+        winnersSec?.classList.remove('hidden');
+        losersSec?.classList.add('hidden');
+        resultsSec?.classList.add('hidden');
+      } else if (filter === 'losers') {
+        winnersSec?.classList.add('hidden');
+        losersSec?.classList.remove('hidden');
+        resultsSec?.classList.add('hidden');
+      } else if (filter === 'results') {
+        winnersSec?.classList.add('hidden');
+        losersSec?.classList.add('hidden');
+        resultsSec?.classList.remove('hidden');
+      } else {
+        winnersSec?.classList.remove('hidden');
+        losersSec?.classList.remove('hidden');
+        resultsSec?.classList.remove('hidden');
+      }
+
+      document.querySelectorAll('.view-filter-btn').forEach((btn) => {
+        const isCurrent = btn.getAttribute('data-view-filter') === filter;
+        btn.className = isCurrent
+          ? 'view-filter-btn px-3 py-1.5 rounded-full bg-emerald-500 text-slate-950 text-xs font-black transition'
+          : 'view-filter-btn px-3 py-1.5 rounded-full text-slate-300 hover:text-white text-xs font-bold transition';
+      });
+    }
+
+    function saveLocalState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(matches));
+      } catch (e) {}
+    }
+
+    function saveState() {
+      saveLocalState();
+      if (dbRef) {
+        dbRef.set(matches).catch((err) => {
+          console.error('Erro ao guardar no Firebase:', err);
+          showToast('Guardado localmente; verifique as regras do Firebase.');
+        });
+      }
+    }
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            matches = normalizeMatches(parsed);
+          }
+        }
+      } catch (e) {}
+    }
+
+    function buildSmartPhoneUrl() {
+      const base = window.location.href.split('?')[0].split('#')[0];
+      return `${base}?phone=1`;
+    }
+
+    function buildSmartTvUrl() {
+      const base = window.location.href.split('?')[0].split('#')[0];
+      return `${base}?tv=1`;
+    }
+
+    function buildHomeUrl() {
+      return window.location.href.split('?')[0].split('#')[0];
+    }
+
+    function getActiveShareLink() {
+      if (selectedLinkTarget === 'home') return buildHomeUrl();
+      if (selectedLinkTarget === 'tv') return buildSmartTvUrl();
+      return buildSmartPhoneUrl();
+    }
+
+    function updateTvShareLinks() {
+      const urlInput = document.getElementById('tv-share-url-input');
+      const labelEl = document.getElementById('tv-link-mode-label');
+      const phoneBtn = document.getElementById('btn-link-mode-phone');
+      const tvBtn = document.getElementById('btn-link-mode-tv');
+      const homeBtn = document.getElementById('btn-link-mode-home');
+
+      if (urlInput) {
+        urlInput.value = getActiveShareLink();
+      }
+      if (labelEl) {
+        if (selectedLinkTarget === 'home') {
+          labelEl.textContent = 'Ligação Início (Página Principal):';
+        } else if (selectedLinkTarget === 'tv') {
+          labelEl.textContent = 'Ligação Smart TV (sincronização automática):';
+        } else {
+          labelEl.textContent = 'Ligação Smart Phone Ao Vivo (sincronização automática):';
+        }
+      }
+      if (phoneBtn && tvBtn && homeBtn) {
+        phoneBtn.className = selectedLinkTarget === 'phone'
+          ? 'px-2.5 py-1 rounded-lg bg-cyan-400 text-slate-950 text-[11px] font-black transition'
+          : 'px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 text-[11px] font-bold transition';
+        tvBtn.className = selectedLinkTarget === 'tv'
+          ? 'px-2.5 py-1 rounded-lg bg-amber-500 text-slate-950 text-[11px] font-black transition'
+          : 'px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 text-[11px] font-bold transition';
+        homeBtn.className = selectedLinkTarget === 'home'
+          ? 'px-2.5 py-1 rounded-lg bg-emerald-400 text-slate-950 text-[11px] font-black transition'
+          : 'px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 hover:bg-slate-700 text-[11px] font-bold transition';
+      }
+    }
+
+    function showToast(text) {
+      const toast = document.getElementById('toast-msg');
+      if (!toast) return;
+      toast.textContent = text;
+      toast.classList.remove('hidden');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.add('hidden');
+      }, 3000);
+    }
+
+    function copyTextSafe(text, successMessage) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast(successMessage || 'Copiado com sucesso!');
+        }).catch(() => {
+          fallbackCopy(text, successMessage);
+        });
+      } else {
+        fallbackCopy(text, successMessage);
+      }
+    }
+
+    function fallbackCopy(text, successMessage) {
+      const tempInput = document.createElement('textarea');
+      tempInput.value = text;
+      tempInput.style.position = 'fixed';
+      tempInput.style.opacity = '0';
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMessage || 'Copiado com sucesso!');
+      } catch (e) {
+        showToast('Não foi possível copiar automaticamente.');
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    function closeAdminModal() {
+      const modal = document.getElementById('modal-admin');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function openAdminModal() {
+      const modal = document.getElementById('modal-admin');
+      if (!modal) return;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+
+      const lockScreen = document.getElementById('admin-lock-screen');
+      const controls = document.getElementById('admin-controls');
+      if (isAdminUnlocked) {
+        lockScreen?.classList.add('hidden');
+        controls?.classList.remove('hidden');
+        populateAdminSelect();
+        updateTvShareLinks();
+      } else {
+        lockScreen?.classList.remove('hidden');
+        controls?.classList.add('hidden');
+        document.getElementById('admin-pin-input')?.focus();
+      }
+    }
+
+    function setTvMode(enableTv, enablePhone = false) {
+      isTvMode = Boolean(enableTv);
+      document.body.classList.toggle('tv-mode', isTvMode);
+      document.body.classList.toggle('phone-mode', !isTvMode && Boolean(enablePhone));
+
+      const tvPill = document.getElementById('tv-status-pill');
+      const phonePill = document.getElementById('phone-status-pill');
+      const toggleBtn = document.getElementById('btn-toggle-tv');
+
+      if (isTvMode) {
+        tvPill?.classList.remove('hidden');
+        phonePill?.classList.add('hidden');
+        if (toggleBtn) {
+          toggleBtn.textContent = '📱 Mudar para Smart Phone';
+          toggleBtn.className = 'px-3.5 py-1.5 rounded-full bg-cyan-500/20 border border-cyan-400/50 text-cyan-200 text-xs font-bold hover:bg-cyan-500/30 active:scale-95 transition';
+        }
+      } else {
+        closeAdminModal();
+        tvPill?.classList.add('hidden');
+        phonePill?.classList.remove('hidden');
+        if (toggleBtn) {
+          toggleBtn.textContent = '📺 Mudar para Smart TV';
+          toggleBtn.className = 'px-3.5 py-1.5 rounded-full bg-indigo-500/20 border border-indigo-400/40 text-indigo-200 text-xs font-bold hover:bg-indigo-500/30 active:scale-95 transition';
+        }
+      }
+    }
+
+    function getLiveAndNextMatch() {
+      const readyOrder = [3, 7, 9, 11, 15];
+      const liveMatch =
+        matches.find((m) => m.status === 'live') ||
+        matches.find((m) => m.status === 'ready') ||
+        matches.find((m) => m.status === 'waiting') ||
+        matches[0];
+
+      const readyList = matches
+        .filter((m) => m.id !== liveMatch.id && m.status === 'ready')
+        .sort((a, b) => {
+          const ia = readyOrder.indexOf(a.id);
+          const ib = readyOrder.indexOf(b.id);
+          if (ia !== -1 && ib !== -1) return ia - ib;
+          if (ia !== -1) return -1;
+          if (ib !== -1) return 1;
+          return a.id - b.id;
+        });
+
+      const nextMatch = readyList[0] || matches.find((m) => m.id !== liveMatch.id && m.status === 'waiting') || null;
+      return { liveMatch, nextMatch, readyList };
+    }
+
+    function buildMatchCardHtml(m, accent = 'emerald') {
+      const isLive = m.status === 'live';
+      const isReady = m.status === 'ready';
+      const isFinished = m.status === 'finished';
+      const p1Wins = isFinished && m.s1 > m.s2;
+      const p2Wins = isFinished && m.s2 > m.s1;
+
+      let borderClass = 'border-slate-800 bg-slate-950/85';
+      let badgeHtml = `<span class="text-[10px] font-bold text-slate-500">⏳ #${m.id}</span>`;
+
+      if (isLive) {
+        borderClass = 'border-amber-400 bg-slate-950 shadow-lg shadow-amber-500/20';
+        badgeHtml = `<span class="text-[10px] font-black text-rose-400">🎯 #${m.id} • NA MÁQUINA</span>`;
+      } else if (isReady) {
+        borderClass = 'border-cyan-400/60 bg-slate-950';
+        badgeHtml = `<span class="text-[10px] font-black text-cyan-300">🟢 #${m.id} • Bo3</span>`;
+      } else if (isFinished) {
+        borderClass = accent === 'amber'
+          ? 'border-amber-500/45 bg-slate-950/95'
+          : 'border-emerald-500/45 bg-slate-950/95';
+        badgeHtml = `<span class="text-[10px] font-bold text-emerald-400">✅ #${m.id}</span>`;
+      }
+
+      const p1Undefined = m.p1 === 'A definir';
+      const p2Undefined = m.p2 === 'A definir';
+
+      return `
+        <div class="rounded-2xl border ${borderClass} p-2.5 flex flex-col justify-center">
+          <div class="flex items-center justify-between mb-1.5">
+            ${badgeHtml}
+          </div>
+          <div class="space-y-1 text-xs">
+            <div class="flex items-center justify-between gap-2 px-2 py-1 rounded-lg ${p1Wins ? 'bg-emerald-500/20 text-emerald-200 font-black' : 'bg-slate-900/90 text-slate-200 font-semibold'}">
+              <div class="min-w-0">
+                <p class="truncate ${p1Undefined ? 'text-slate-500 italic' : ''}">${escapeHtml(m.p1)}</p>
+                ${m.n1 ? `<p class="text-[10px] truncate ${p1Undefined ? 'text-slate-600' : 'text-amber-300/80'}">${escapeHtml(m.n1)}</p>` : ''}
+              </div>
+              <span class="tabular-nums font-black shrink-0 ${p1Wins ? 'text-emerald-300' : 'text-white'}">${m.s1}</span>
+            </div>
+            <div class="flex items-center justify-between gap-2 px-2 py-1 rounded-lg ${p2Wins ? 'bg-emerald-500/20 text-emerald-200 font-black' : 'bg-slate-900/90 text-slate-200 font-semibold'}">
+              <div class="min-w-0">
+                <p class="truncate ${p2Undefined ? 'text-slate-500 italic' : ''}">${escapeHtml(m.p2)}</p>
+                ${m.n2 ? `<p class="text-[10px] truncate ${p2Undefined ? 'text-slate-600' : 'text-amber-300/80'}">${escapeHtml(m.n2)}</p>` : ''}
+              </div>
+              <span class="tabular-nums font-black shrink-0 ${p2Wins ? 'text-emerald-300' : 'text-white'}">${m.s2}</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderBracketColumns(containerId, rounds, accent = 'emerald') {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+
+      container.innerHTML = rounds
+        .map((round) => {
+          const cardsHtml = round.ids
+            .map((id) => {
+              const m = matches.find((item) => item.id === id);
+              return m ? buildMatchCardHtml(m, accent) : '';
+            })
+            .join('');
+
+          const titleColor = accent === 'amber' ? 'text-amber-300' : 'text-emerald-300';
+          return `
+            <div class="flex flex-col">
+              <div class="text-center pb-2 mb-2 border-b border-slate-800">
+                <span class="text-xs font-black uppercase tracking-wider ${titleColor}">${escapeHtml(round.title)}</span>
+              </div>
+              <div class="flex-1 flex flex-col justify-around gap-2.5">
+                ${cardsHtml}
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    function renderBrackets() {
+      const winnersRounds = [
+        { title: 'Oitavos-de-Final', ids: [1, 2, 3, 4, 5, 6, 7, 8] },
+        { title: 'Quartos-de-Final', ids: [13, 14, 15, 16] },
+        { title: 'Meias-Finais', ids: [23, 24] },
+        { title: 'Final Vencedores', ids: [28] },
+        { title: 'Grande Final', ids: [30] }
+      ];
+
+      const losersRounds = [
+        { title: 'Repescagem R1', ids: [9, 10, 11, 12] },
+        { title: 'Repescagem R2', ids: [17, 18, 19, 20] },
+        { title: 'Repescagem R3', ids: [21, 22] },
+        { title: 'Repescagem R4', ids: [25, 26] },
+        { title: 'Repescagem R5', ids: [27] },
+        { title: 'Final Repescagem', ids: [29] }
+      ];
+
+      renderBracketColumns('winners-bracket', winnersRounds, 'emerald');
+      renderBracketColumns('losers-bracket', losersRounds, 'amber');
+
+      const grandFinal = matches.find((m) => m.id === 30);
+      const championBanner = document.getElementById('champion-banner');
+      const championName = document.getElementById('champion-name');
+      if (grandFinal && grandFinal.status === 'finished' && grandFinal.s1 !== grandFinal.s2) {
+        const winner = grandFinal.s1 > grandFinal.s2 ? `${grandFinal.p1} ${grandFinal.n1 || ''}`.trim() : `${grandFinal.p2} ${grandFinal.n2 || ''}`.trim();
+        if (championName) championName.textContent = winner;
+        championBanner?.classList.remove('hidden');
+      } else {
+        championBanner?.classList.add('hidden');
+      }
+    }
+
+    function renderMatchesGrid() {
+      const grid = document.getElementById('matches-grid');
+      if (!grid) return;
+
+      const sortedMatches = [...matches].sort((a, b) => {
+        const order = { live: 0, ready: 1, finished: 2, waiting: 3 };
+        const diff = (order[a.status] ?? 9) - (order[b.status] ?? 9);
+        return diff !== 0 ? diff : a.id - b.id;
+      });
+
+      grid.innerHTML = sortedMatches
+        .map((m) => {
+          const isLive = m.status === 'live';
+          const isReady = m.status === 'ready';
+          const isFinished = m.status === 'finished';
+
+          let cardBorder = 'border-slate-800 bg-slate-950/75';
+          let statusBadge = `<span class="px-2 py-0.5 rounded-full bg-slate-800 text-slate-400 text-[10px] font-bold">⏳ Aguarda</span>`;
+
+          if (isLive) {
+            cardBorder = 'border-amber-400 bg-slate-950 flash-card-jogo';
+            statusBadge = `<span class="px-2.5 py-0.5 rounded-full bg-rose-500 text-white text-[10px] font-black">🎯 NA MÁQUINA</span>`;
+          } else if (isReady) {
+            cardBorder = 'border-cyan-400/70 bg-slate-950/90';
+            statusBadge = `<span class="px-2.5 py-0.5 rounded-full bg-cyan-500/20 text-cyan-200 text-[10px] font-black">🟢 POR JOGAR · Bo3</span>`;
+          } else if (isFinished) {
+            cardBorder = 'border-emerald-500/40 bg-slate-950/85';
+            statusBadge = `<span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-black">✅ REGISTADO</span>`;
+          }
+
+          const p1Winner = isFinished && m.s1 > m.s2;
+          const p2Winner = isFinished && m.s2 > m.s1;
+
+          return `
+            <div class="rounded-2xl border ${cardBorder} p-3.5 flex flex-col justify-between gap-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[11px] font-extrabold text-amber-400">#${m.id} • ${escapeHtml(m.phase)}</span>
+                ${statusBadge}
+              </div>
+
+              <div class="space-y-1.5">
+                <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl ${p1Winner ? 'bg-emerald-500/15 border border-emerald-500/40' : 'bg-slate-900/90'}">
+                  <div class="min-w-0">
+                    <p class="text-xs sm:text-sm font-bold ${p1Winner ? 'text-emerald-300' : 'text-white'} truncate">${escapeHtml(m.p1)}</p>
+                    ${m.n1 ? `<p class="text-[11px] text-amber-300/80 truncate">${escapeHtml(m.n1)}</p>` : ''}
+                  </div>
+                  <span class="text-sm sm:text-base font-black tabular-nums ${p1Winner ? 'text-emerald-300' : 'text-slate-200'}">${m.s1}</span>
+                </div>
+                <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl ${p2Winner ? 'bg-emerald-500/15 border border-emerald-500/40' : 'bg-slate-900/90'}">
+                  <div class="min-w-0">
+                    <p class="text-xs sm:text-sm font-bold ${p2Winner ? 'text-emerald-300' : 'text-white'} truncate">${escapeHtml(m.p2)}</p>
+                    ${m.n2 ? `<p class="text-[11px] text-amber-300/80 truncate">${escapeHtml(m.n2)}</p>` : ''}
+                  </div>
+                  <span class="text-sm sm:text-base font-black tabular-nums ${p2Winner ? 'text-emerald-300' : 'text-slate-200'}">${m.s2}</span>
+                </div>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    function renderUI() {
+      const { liveMatch, nextMatch, readyList } = getLiveAndNextMatch();
+
+      if (liveMatch) {
+        const phaseEl = document.getElementById('live-phase-label');
+        const p1NameEl = document.getElementById('live-p1-name');
+        const p1NickEl = document.getElementById('live-p1-nick');
+        const p2NameEl = document.getElementById('live-p2-name');
+        const p2NickEl = document.getElementById('live-p2-nick');
+        const p1ScoreEl = document.getElementById('live-p1-score');
+        const p2ScoreEl = document.getElementById('live-p2-score');
+        const badgeEl = document.getElementById('live-badge');
+
+        if (phaseEl) phaseEl.textContent = `Jogo #${liveMatch.id} • ${liveMatch.phase}`;
+        if (p1NameEl) p1NameEl.textContent = liveMatch.p1;
+        if (p1NickEl) p1NickEl.textContent = liveMatch.n1 || '';
+        if (p2NameEl) p2NameEl.textContent = liveMatch.p2;
+        if (p2NickEl) p2NickEl.textContent = liveMatch.n2 || '';
+        if (p1ScoreEl) p1ScoreEl.textContent = liveMatch.s1;
+        if (p2ScoreEl) p2ScoreEl.textContent = liveMatch.s2;
+
+        if (badgeEl) {
+          if (liveMatch.status === 'finished') {
+            badgeEl.textContent = '✅ REGISTADO';
+            badgeEl.classList.remove('flash-live-badge');
+          } else {
+            badgeEl.textContent = '🎯 NA MÁQUINA • POR JOGAR (Bo3)';
+            badgeEl.classList.add('flash-live-badge');
+          }
+        }
+      }
+
+      const nextTextEl = document.getElementById('live-next-match-text');
+      if (nextTextEl) {
+        nextTextEl.textContent = nextMatch
+          ? `#${nextMatch.id} (${nextMatch.p1} vs ${nextMatch.p2})`
+          : 'A aguardar definição';
+      }
+
+      const queueBar = document.getElementById('ready-queue-bar');
+      if (queueBar) {
+        if (readyList.length > 0) {
+          queueBar.innerHTML =
+            `<span class="font-extrabold text-cyan-300">Prontos a disputar:</span>` +
+            readyList
+              .map(
+                (m) =>
+                  `<span class="px-2.5 py-1 rounded-full bg-slate-950/90 border border-cyan-500/30 text-slate-200 font-semibold">#${m.id} ${escapeHtml(m.phase)}: <strong class="text-white">${escapeHtml(m.p1)}</strong> vs <strong class="text-white">${escapeHtml(m.p2)}</strong></span>`
+              )
+              .join('');
+        } else {
+          queueBar.innerHTML = `<span class="text-slate-400">Sem outros jogos em fila imediata.</span>`;
+        }
+      }
+
+      renderBrackets();
+      renderMatchesGrid();
+      updateAdminQuickButtons();
+    }
+
+    function updateAdminQuickButtons() {
+      const { liveMatch, nextMatch } = getLiveAndNextMatch();
+      const quickLiveBtn = document.getElementById('btn-quick-live');
+      const quickNextBtn = document.getElementById('btn-quick-next');
+      const quickLiveLabel = document.getElementById('quick-live-label');
+      const quickNextLabel = document.getElementById('quick-next-label');
+
+      if (liveMatch && quickLiveLabel && quickLiveBtn) {
+        quickLiveLabel.textContent = `#${liveMatch.id}: ${liveMatch.p1} vs ${liveMatch.p2}`;
+        quickLiveBtn.dataset.matchId = String(liveMatch.id);
+      }
+      if (nextMatch && quickNextLabel && quickNextBtn) {
+        quickNextLabel.textContent = `#${nextMatch.id}: ${nextMatch.p1} vs ${nextMatch.p2}`;
+        quickNextBtn.dataset.matchId = String(nextMatch.id);
+        quickNextBtn.disabled = false;
+      } else if (quickNextLabel && quickNextBtn) {
+        quickNextLabel.textContent = 'Sem próximo jogo pronto';
+        quickNextBtn.dataset.matchId = '';
+        quickNextBtn.disabled = true;
+      }
+    }
+
+    function loadMatchIntoAdminForm(matchId) {
+      const m = matches.find((item) => item.id === Number(matchId));
+      if (!m) return;
+
+      const selectEl = document.getElementById('admin-select-match');
+      if (selectEl) selectEl.value = String(m.id);
+
+      document.getElementById('admin-p1-name').value = m.p1;
+      document.getElementById('admin-p1-nick').value = m.n1 || '';
+      document.getElementById('admin-p2-name').value = m.p2;
+      document.getElementById('admin-p2-nick').value = m.n2 || '';
+      document.getElementById('admin-p1-score').value = m.s1;
+      document.getElementById('admin-p2-score').value = m.s2;
+      document.getElementById('admin-status').value = m.status;
+      document.getElementById('admin-note').value = m.note || '';
+    }
+
+    function populateAdminSelect(preferredId) {
+      const selectEl = document.getElementById('admin-select-match');
+      if (!selectEl) return;
+
+      const { liveMatch } = getLiveAndNextMatch();
+      const targetId = preferredId || Number(selectEl.value) || (liveMatch ? liveMatch.id : 3);
+
+      const orderedForSelect = [...matches].sort((a, b) => a.id - b.id);
+      selectEl.innerHTML = orderedForSelect
+        .map((m) => {
+          const tag = m.status === 'live' ? '🎯 ' : m.status === 'ready' ? '🟢 ' : m.status === 'finished' ? '✅ ' : '⏳ ';
+          return `<option value="${m.id}">${tag}#${m.id} (${m.phase}) — ${escapeHtml(m.p1)} vs ${escapeHtml(m.p2)}</option>`;
+        })
+        .join('');
+
+      loadMatchIntoAdminForm(targetId);
+      updateAdminQuickButtons();
+    }
+
+    function applyProgression(m) {
+      const prog = PROGRESSION_MAP[m.id];
+      if (!prog || m.status !== 'finished' || m.s1 === m.s2) return;
+
+      const p1Won = m.s1 > m.s2;
+      const winnerName = p1Won ? m.p1 : m.p2;
+      const winnerNick = p1Won ? m.n1 : m.n2;
+      const loserName = p1Won ? m.p2 : m.p1;
+      const loserNick = p1Won ? m.n2 : m.n1;
+
+      if (prog.win) {
+        const nextWinMatch = matches.find((item) => item.id === prog.win.id);
+        if (nextWinMatch) {
+          nextWinMatch[prog.win.slot] = winnerName;
+          nextWinMatch[prog.win.nickSlot] = winnerNick;
+          if (nextWinMatch.p1 !== 'A definir' && nextWinMatch.p2 !== 'A definir' && nextWinMatch.status === 'waiting') {
+            nextWinMatch.status = 'ready';
+            nextWinMatch.note = 'Por jogar · Bo3';
+          }
+        }
+      }
+
+      if (prog.lose) {
+        const nextLoseMatch = matches.find((item) => item.id === prog.lose.id);
+        if (nextLoseMatch) {
+          nextLoseMatch[prog.lose.slot] = loserName;
+          nextLoseMatch[prog.lose.nickSlot] = loserNick;
+          if (nextLoseMatch.p1 !== 'A definir' && nextLoseMatch.p2 !== 'A definir' && nextLoseMatch.status === 'waiting') {
+            nextLoseMatch.status = 'ready';
+            nextLoseMatch.note = 'Por jogar · Bo3';
+          }
+        }
+      }
+    }
+
+    function saveAdminMatchChanges() {
+      const selectEl = document.getElementById('admin-select-match');
+      const matchId = Number(selectEl?.value);
+      const m = matches.find((item) => item.id === matchId);
+      if (!m) return;
+
+      const p1Name = document.getElementById('admin-p1-name').value.trim() || m.p1;
+      const p1Nick = document.getElementById('admin-p1-nick').value.trim() || findPlayerNick(p1Name);
+      const p2Name = document.getElementById('admin-p2-name').value.trim() || m.p2;
+      const p2Nick = document.getElementById('admin-p2-nick').value.trim() || findPlayerNick(p2Name);
+      const s1 = Math.max(0, parseInt(document.getElementById('admin-p1-score').value, 10) || 0);
+      const s2 = Math.max(0, parseInt(document.getElementById('admin-p2-score').value, 10) || 0);
+      let status = document.getElementById('admin-status').value;
+      const note = document.getElementById('admin-note').value.trim();
+
+      // Melhor de 3 (Bo3): quem chega a 2 vence automaticamente
+      if ((s1 >= 2 || s2 >= 2) && s1 !== s2 && status !== 'finished') {
+        status = 'finished';
+        document.getElementById('admin-status').value = 'finished';
+      }
+
+      if (status === 'live') {
+        matches.forEach((other) => {
+          if (other.id !== m.id && other.status === 'live') {
+            other.status = 'ready';
+          }
+        });
+      }
+
+      m.p1 = p1Name;
+      m.n1 = p1Nick;
+      m.p2 = p2Name;
+      m.n2 = p2Nick;
+      m.s1 = s1;
+      m.s2 = s2;
+      m.status = status;
+      m.note = note;
+
+      applyProgression(m);
+
+      // Se o jogo na máquina terminou e não há outro "live", promove o próximo jogo pronto para a máquina
+      if (status === 'finished' && !matches.some((item) => item.status === 'live')) {
+        const { nextMatch } = getLiveAndNextMatch();
+        if (nextMatch && nextMatch.status === 'ready') {
+          nextMatch.status = 'live';
+          nextMatch.note = 'Na máquina · Por jogar · Bo3';
+        }
+      }
+
+      saveState();
+      renderUI();
+      populateAdminSelect(m.id);
+      updateTvShareLinks();
+
+      if (status === 'finished' && s1 !== s2) {
+        const winnerName = s1 > s2 ? m.p1 : m.p2;
+        showToast(`Jogo #${m.id} registado! Vencedor: ${winnerName}`);
+      } else {
+        showToast(`Jogo #${m.id} atualizado com sucesso!`);
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadState();
+
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('phone') === '1') {
+        setTvMode(false, true);
+      } else {
+        setTvMode(true, false);
+      }
+
+      renderUI();
+      updateTvShareLinks();
+      initFirebaseSync();
+
+      window.addEventListener('storage', (event) => {
+        if (event.key === STORAGE_KEY && event.newValue) {
+          try {
+            const updated = JSON.parse(event.newValue);
+            if (Array.isArray(updated) && updated.length > 0) {
+              matches = normalizeMatches(updated);
+              renderUI();
+            }
+          } catch (e) {}
+        }
+      });
+
+      document.querySelectorAll('.view-filter-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const filter = btn.getAttribute('data-view-filter') || 'all';
+          setViewFilter(filter);
+        });
+      });
+
+      document.getElementById('btn-toggle-tv')?.addEventListener('click', () => {
+        if (isTvMode) {
+          setTvMode(false, true);
+        } else {
+          setTvMode(true, false);
+        }
+      });
+
+      document.getElementById('btn-abrir-admin')?.addEventListener('click', openAdminModal);
+      document.getElementById('btn-fechar-admin')?.addEventListener('click', closeAdminModal);
+
+      const unlockAdmin = () => {
+        const pinInput = document.getElementById('admin-pin-input');
+        const pinError = document.getElementById('admin-pin-error');
+        if (pinInput && pinInput.value.trim() === ADMIN_PIN) {
+          isAdminUnlocked = true;
+          pinError?.classList.add('hidden');
+          document.getElementById('admin-lock-screen')?.classList.add('hidden');
+          document.getElementById('admin-controls')?.classList.remove('hidden');
+          populateAdminSelect();
+          updateTvShareLinks();
+        } else {
+          pinError?.classList.remove('hidden');
+        }
+      };
+
+      document.getElementById('btn-desbloquear-admin')?.addEventListener('click', unlockAdmin);
+      document.getElementById('admin-pin-input')?.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') unlockAdmin();
+      });
+
+      document.getElementById('btn-quick-live')?.addEventListener('click', (e) => {
+        const id = e.currentTarget.dataset.matchId;
+        if (id) loadMatchIntoAdminForm(Number(id));
+      });
+
+      document.getElementById('btn-quick-next')?.addEventListener('click', (e) => {
+        const id = e.currentTarget.dataset.matchId;
+        if (id) loadMatchIntoAdminForm(Number(id));
+      });
+
+      document.getElementById('admin-select-match')?.addEventListener('change', (e) => {
+        loadMatchIntoAdminForm(Number(e.target.value));
+      });
+
+      document.querySelectorAll('.score-step-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = btn.getAttribute('data-score');
+          const delta = parseInt(btn.getAttribute('data-delta'), 10) || 0;
+          const input = document.getElementById(target === 'p1' ? 'admin-p1-score' : 'admin-p2-score');
+          if (!input) return;
+          const current = parseInt(input.value, 10) || 0;
+          input.value = Math.max(0, current + delta);
+        });
+      });
+
+      document.getElementById('btn-guardar-jogo')?.addEventListener('click', saveAdminMatchChanges);
+
+      document.getElementById('btn-reset-torneio')?.addEventListener('click', () => {
+        matches = JSON.parse(JSON.stringify(DEFAULT_MATCHES));
+        saveState();
+        renderUI();
+        populateAdminSelect(3);
+        updateTvShareLinks();
+        showToast('Torneio sincronizado com o estado oficial do sorteio!');
+      });
+
+      document.getElementById('btn-link-mode-phone')?.addEventListener('click', () => {
+        selectedLinkTarget = 'phone';
+        updateTvShareLinks();
+      });
+
+      document.getElementById('btn-link-mode-tv')?.addEventListener('click', () => {
+        selectedLinkTarget = 'tv';
+        updateTvShareLinks();
+      });
+
+      document.getElementById('btn-link-mode-home')?.addEventListener('click', () => {
+        selectedLinkTarget = 'home';
+        updateTvShareLinks();
+      });
+
+      document.getElementById('btn-copy-url-field')?.addEventListener('click', () => {
+        copyTextSafe(getActiveShareLink(), 'Ligação copiada com sucesso!');
+      });
+    });
+  </script>
+</body>
+</html>
