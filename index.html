@@ -531,12 +531,15 @@
   <script>
     const STORAGE_KEY = 'torneio_flechas_taberna_dupla_v2';
     const ADMIN_PIN = '1234';
-
-    // Configuração Firebase Realtime Database do Torneio de Flechas na Taberna
+    
+     // Configuração Firebase Realtime Database do Torneio de Flechas na Taberna
     const FIREBASE_CONFIG = {
-      apiKey: 'AIzaSyD6_wm3W6sYFmXy32dpA8k4CUFz_MDAksc',
+      apiKey: 'AIzaSyD6_wm3W6sYFmXy32dpA8k4CUFz_MDAksc', // Certifique-se de que esta é a sua apiKey real do Console
+      authDomain: 'torneio-flechas-taberna.firebaseapp.com',
+      projectId: 'torneio-flechas-taberna',
       databaseURL: 'https://torneio-flechas-taberna-default-rtdb.europe-west1.firebasedatabase.app'
     };
+
     const FIREBASE_DB_PATH = 'torneio_flechas_taberna/matches';
 
     // Lista oficial dos 16 jogadores com alcunhas
