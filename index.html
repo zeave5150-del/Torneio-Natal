@@ -1,0 +1,1510 @@
+<!DOCTYPE html>
+<html lang="pt" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FLECHAS NA TABERNA DO ROBERTO · Torneio de Natal 2026</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            tavern: {
+              bg: '#060a12',
+              surface: '#0d1524',
+              card: '#111c30',
+              border: '#1e2f4d',
+              amber: '#f59e0b',
+              cyan: '#38bdf8',
+              emerald: '#10b981',
+              crimson: '#ef4444'
+            }
+          },
+          boxShadow: {
+            'glow-amber': '0 0 24px rgba(245, 158, 11, 0.16)',
+            'glow-cyan': '0 0 24px rgba(56, 189, 248, 0.16)',
+            'glow-red': '0 0 18px rgba(239, 68, 68, 0.28)'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Estilo base e fundo estrelado / pontos decorativos da taberna */
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #060a12;
+      color: #f1f5f9;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(245, 158, 11, 0.08), transparent 28%),
+        radial-gradient(circle at 88% 12%, rgba(56, 189, 248, 0.08), transparent 32%),
+        radial-gradient(circle at 10% 88%, rgba(239, 68, 68, 0.05), transparent 30%),
+        radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 44px 44px;
+    }
+
+    /* Faixa festiva de pontos luminosos no topo */
+    .festive-dots {
+      background-image: radial-gradient(circle, var(--dot-1, #ef4444) 3.5px, transparent 4px),
+                        radial-gradient(circle, var(--dot-2, #f59e0b) 3.5px, transparent 4px),
+                        radial-gradient(circle, var(--dot-3, #10b981) 3.5px, transparent 4px),
+                        radial-gradient(circle, var(--dot-4, #38bdf8) 3.5px, transparent 4px);
+      background-size: 48px 14px;
+      background-position: 0 0, 12px 4px, 24px 0, 36px 4px;
+    }
+
+    /* Ocultar barra de scroll mas manter rolagem suave em abas horizontais no telemóvel */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.85); }
+    }
+    .live-pulse {
+      animation: pulseDot 1.6s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-amber-500/30 selection:text-amber-200">
+
+  <!-- Cabeçalho Principal do Torneio -->
+  <header class="sticky top-0 z-40 bg-[#060a12]/95 backdrop-blur-md border-b border-slate-800/90">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 pt-3 pb-2.5">
+      <div class="flex flex-col gap-2.5">
+
+        <!-- Linha Superior: Emblema + Título + Indicadores + Botão Modo Admin Sempre Visível -->
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <div class="flex items-center gap-3 min-w-0">
+            <!-- SVG Emblema de Dardos -->
+            <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-full bg-gradient-to-br from-amber-400/20 via-amber-500/10 to-rose-500/20 border border-amber-400/50 flex items-center justify-center shrink-0 shadow-glow-amber">
+              <svg class="w-6 h-6 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="12" cy="12" r="8" class="text-amber-400/80" />
+                <circle cx="12" cy="12" r="4.5" class="text-rose-400" />
+                <circle cx="12" cy="12" r="1.5" fill="currentColor" class="text-amber-300" />
+                <path d="M16.5 7.5L21 3" stroke-linecap="round" class="text-sky-300" />
+                <path d="M18.5 3H21V5.5" stroke-linecap="round" stroke-linejoin="round" class="text-sky-300" />
+              </svg>
+            </div>
+
+            <div class="min-w-0">
+              <h1 class="text-base sm:text-xl md:text-2xl font-black tracking-tight text-amber-400 uppercase truncate">
+                FLECHAS NA TABERNA DO ROBERTO
+              </h1>
+              <p class="text-[11px] sm:text-xs text-slate-400 font-medium truncate">
+                Torneio de Natal 2026 · Eliminação dupla · Melhor de 3
+              </p>
+            </div>
+          </div>
+
+          <!-- Ações Rápidas à Direita: Som + AO VIVO + Botão Modo Admin Sempre Visível -->
+          <div class="flex items-center gap-2 shrink-0">
+            <button
+              id="soundToggleBtn"
+              type="button"
+              onclick="toggleSoundHint()"
+              class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 text-xs text-slate-300 transition"
+              title="Estado de som"
+            >
+              <svg id="soundIcon" class="w-3.5 h-3.5 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M11 5L6 9H2v6h4l5 4V5z" />
+                <line x1="23" y1="9" x2="17" y2="15" />
+                <line x1="17" y1="9" x2="23" y2="15" />
+              </svg>
+              <span id="soundLabel">Som off</span>
+            </button>
+
+            <span id="liveBadge" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-rose-950/80 border border-rose-500/50 text-[11px] font-bold tracking-wider text-rose-300 shadow-glow-red">
+              <span class="w-2 h-2 rounded-full bg-rose-500 live-pulse"></span>
+              <span id="liveBadgeText">AO VIVO</span>
+            </span>
+
+            <button
+              id="topAdminQuickBtn"
+              type="button"
+              onclick="openAdminPanelImmediate()"
+              class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs sm:text-sm shadow transition shrink-0"
+            >
+              <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" />
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+              </svg>
+              <span>Modo Admin</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Barra de Navegação em Abas -->
+        <nav aria-label="Navegação principal" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-0.5">
+          <button
+            type="button"
+            data-tab="live"
+            onclick="switchTab('live')"
+            class="tab-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition flex items-center gap-1.5 bg-rose-600/90 text-white shadow-sm"
+          >
+            <span class="w-1.5 h-1.5 rounded-full bg-white"></span>
+            Falta Jogar
+          </button>
+
+          <button
+            type="button"
+            data-tab="bracket"
+            onclick="switchTab('bracket')"
+            class="tab-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition flex items-center gap-1.5 bg-slate-900/90 hover:bg-slate-800 text-slate-300 border border-slate-800"
+          >
+            <svg class="w-4 h-4 text-sky-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M3 6h6v4H3zM3 14h6v4H3zM15 10h6v4h-6zM9 8h3v8h-3M12 12h3" />
+            </svg>
+            Chave e Emparceiramentos
+          </button>
+
+          <button
+            type="button"
+            data-tab="admin"
+            onclick="openAdminPanelImmediate()"
+            class="tab-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-bold whitespace-nowrap transition flex items-center gap-1.5 bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40"
+          >
+            <svg class="w-4 h-4 text-amber-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z" />
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+            </svg>
+            Modo Admin
+          </button>
+        </nav>
+      </div>
+
+      <!-- Faixa decorativa de pontos coloridos -->
+      <div class="festive-dots h-3.5 w-full mt-2 opacity-90" aria-hidden="true"></div>
+    </div>
+  </header>
+
+  <!-- Banner de Notificação -->
+  <div id="toastBanner" class="fixed bottom-20 sm:bottom-6 left-1/2 -translate-x-1/2 z-50 hidden max-w-md w-[92%] pointer-events-none">
+    <div id="toastCard" class="pointer-events-auto rounded-xl px-4 py-3 bg-slate-900/95 border border-amber-400/50 text-slate-100 shadow-2xl flex items-center justify-between gap-3 text-xs sm:text-sm">
+      <span id="toastMessage" class="font-medium"></span>
+      <button type="button" onclick="hideToast()" class="text-slate-400 hover:text-white font-bold px-1.5">✕</button>
+    </div>
+  </div>
+
+  <!-- Conteúdo Principal -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-6">
+
+    <!-- ==================== VISTA 1: FALTA JOGAR ==================== -->
+    <section id="view-live" class="tab-view space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+        <!-- Coluna Esquerda: Máquina de Jogo + Últimos Resultados -->
+        <div class="lg:col-span-6 space-y-5">
+
+          <!-- Cartão FALTA JOGAR / MÁQUINA DE JOGO -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bold tracking-[0.14em] text-slate-400 uppercase">FALTA JOGAR</span>
+              <span id="syncStatusPill" class="text-[11px] font-medium px-2 py-0.5 rounded bg-slate-900 border border-slate-800 text-sky-400">
+                Modo Local Ativo
+              </span>
+            </div>
+
+            <article id="liveMatchCard" class="rounded-2xl bg-[#0e1726]/95 border border-amber-500/50 shadow-glow-amber p-4 sm:p-5 transition">
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="text-xs font-extrabold tracking-wider text-amber-400 uppercase flex items-center gap-1.5">
+                  <span class="w-2 h-2 rounded-full bg-amber-400 live-pulse"></span>
+                  MÁQUINA DE JOGO
+                </span>
+                <span id="liveRoundBadge" class="text-xs font-medium text-slate-400">Repescagem R1</span>
+              </div>
+
+              <div id="liveMatchPlayers" class="space-y-3"></div>
+
+              <!-- Controlos rápidos de pontuação quando o Modo Admin está autenticado -->
+              <div id="liveAdminControls" class="hidden mt-4 pt-4 border-t border-slate-800/90 space-y-3">
+                <div class="flex items-center justify-between text-xs text-amber-300 font-semibold">
+                  <span>Controlo Rápido de Pontuação (Melhor de 3)</span>
+                  <span id="liveWinnerHint" class="text-emerald-400"></span>
+                </div>
+                <div class="grid grid-cols-2 gap-2.5">
+                  <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-2.5 flex items-center justify-between">
+                    <span id="liveCtrlP1Name" class="text-xs font-bold text-slate-200 truncate pr-1">J1</span>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                      <button type="button" onclick="adjustLiveScore(1, -1)" class="w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-bold text-sm">−</button>
+                      <span id="liveCtrlP1Score" class="w-5 text-center font-black text-amber-400 text-base">0</span>
+                      <button type="button" onclick="adjustLiveScore(1, 1)" class="w-7 h-7 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-sm">+</button>
+                    </div>
+                  </div>
+
+                  <div class="bg-slate-950/70 border border-slate-800 rounded-xl p-2.5 flex items-center justify-between">
+                    <span id="liveCtrlP2Name" class="text-xs font-bold text-slate-200 truncate pr-1">J2</span>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                      <button type="button" onclick="adjustLiveScore(2, -1)" class="w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-bold text-sm">−</button>
+                      <span id="liveCtrlP2Score" class="w-5 text-center font-black text-amber-400 text-base">0</span>
+                      <button type="button" onclick="adjustLiveScore(2, 1)" class="w-7 h-7 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-sm">+</button>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <button
+                    type="button"
+                    onclick="resetLiveScores()"
+                    class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-300 transition"
+                  >
+                    Repor 0-0
+                  </button>
+                  <button
+                    type="button"
+                    onclick="finishLiveMatchToRecent()"
+                    class="px-3.5 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-xs font-bold text-slate-950 transition"
+                  >
+                    Concluir e Guardar Resultado
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Secção ÚLTIMOS RESULTADOS -->
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bold tracking-[0.14em] text-slate-400 uppercase">ÚLTIMOS RESULTADOS</span>
+              <span id="liveRecentCount" class="text-[11px] text-slate-500">Melhor de 3</span>
+            </div>
+
+            <div id="recentResultsList" class="space-y-2"></div>
+          </div>
+        </div>
+
+        <!-- Coluna Direita: PREPAREM-SE - A SEGUIR -->
+        <div class="lg:col-span-6 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold tracking-[0.14em] text-slate-400 uppercase">PREPAREM-SE — A SEGUIR</span>
+            <span class="text-[11px] text-sky-400/90 font-medium">Próximas chamadas</span>
+          </div>
+
+          <div id="upcomingMatchesList" class="space-y-3"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== VISTA 2: CHAVE E EMPARCEIRAMENTOS ==================== -->
+    <section id="view-bracket" class="tab-view hidden space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 bg-[#0e1726]/90 border border-slate-800 rounded-2xl p-4">
+        <div>
+          <h2 class="text-base sm:text-lg font-extrabold text-white">Chave e Emparceiramentos — Eliminação Dupla</h2>
+        </div>
+
+        <!-- Filtro de Ramo (Tudo / Repescagem / Vencedores) -->
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+          <button type="button" data-bracket-filter="all" onclick="setBracketFilter('all')" class="bfilter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-sky-500 text-slate-950 whitespace-nowrap">
+            Tudo
+          </button>
+          <button type="button" data-bracket-filter="repescagem" onclick="setBracketFilter('repescagem')" class="bfilter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 whitespace-nowrap">
+            Repescagem (R1 / R2)
+          </button>
+          <button type="button" data-bracket-filter="vencedores" onclick="setBracketFilter('vencedores')" class="bfilter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 whitespace-nowrap">
+            Final Venc. e Concluídos
+          </button>
+        </div>
+      </div>
+
+      <!-- Grelha Responsiva de Emparelhamentos -->
+      <div id="bracketGridContainer" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- ==================== VISTA 3: MODO ADMIN ==================== -->
+    <section id="view-admin" class="tab-view hidden space-y-6">
+      <div class="bg-[#0e1726]/95 border border-amber-500/40 rounded-2xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h2 class="text-base sm:text-lg font-extrabold text-amber-400">Modo Administrador · Firebase</h2>
+              <span id="adminStatusBadge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">
+                Login Obrigatório
+              </span>
+              <span id="authUserBadge" class="text-[11px] font-semibold text-slate-400 truncate max-w-[220px]">
+                Sessão não iniciada
+              </span>
+            </div>
+            <p class="text-xs text-slate-400 mt-0.5">
+              É obrigatório iniciar sessão com o seu e-mail e palavra-passe do Firebase para aceder e alterar os dados do torneio.
+            </p>
+          </div>
+
+          <div id="adminAuthenticatedActions" class="hidden items-center gap-2">
+            <button
+              type="button"
+              onclick="logoutAdminFirebase()"
+              class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-500/40 font-bold text-xs transition"
+            >
+              Terminar Sessão
+            </button>
+            <button
+              type="button"
+              onclick="resetTournamentToDefault()"
+              class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-rose-950/70 hover:text-rose-300 hover:border-rose-500/40 border border-slate-700 text-slate-300 font-semibold text-xs transition"
+            >
+              Repor Torneio
+            </button>
+          </div>
+        </div>
+
+        <!-- Formulário Obrigatório de Login: E-mail e Palavra-passe do Firebase -->
+        <form id="firebaseLoginForm" onsubmit="event.preventDefault(); loginAdminWithFirebase();" class="bg-slate-950/75 border border-slate-800 rounded-xl p-4 space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="adminEmailInput" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">
+                E-mail Firebase
+              </label>
+              <input
+                id="adminEmailInput"
+                type="email"
+                required
+                autocomplete="username"
+                placeholder="admin@exemplo.com"
+                class="w-full rounded-lg bg-slate-900 border border-slate-700 px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-400"
+              />
+            </div>
+
+            <div>
+              <label for="adminPasswordInput" class="block text-xs font-bold uppercase tracking-wider text-slate-300 mb-1">
+                Palavra-passe Firebase
+              </label>
+              <input
+                id="adminPasswordInput"
+                type="password"
+                required
+                autocomplete="current-password"
+                placeholder="••••••••"
+                class="w-full rounded-lg bg-slate-900 border border-slate-700 px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-400"
+              />
+            </div>
+          </div>
+
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-1">
+            <span id="firebaseConnState" class="text-[11px] font-semibold text-amber-300">
+              Autenticação obrigatória para desbloquear o painel
+            </span>
+            <button
+              type="submit"
+              class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs sm:text-sm transition shadow"
+            >
+              Iniciar Sessão de Admin
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Painéis de Edição (Visíveis APENAS após login válido com e-mail e palavra-passe Firebase) -->
+      <div id="adminEditorPanels" class="hidden space-y-6">
+
+        <!-- Edição Direta de Qualquer Jogo Registado -->
+        <div class="bg-[#0e1726]/95 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4">
+          <div>
+            <h3 class="text-base font-extrabold text-sky-400">0. Alterar Resultados de Qualquer Jogo Registado</h3>
+            <p class="text-xs text-slate-400">Ajuste diretamente os legs/pontos (Melhor de 3) de qualquer jogo concluído.</p>
+          </div>
+          <div id="adminEditableResultsList" class="space-y-2.5"></div>
+        </div>
+
+        <!-- 1. Editar Falta Jogar e Próximos Emparelhamentos -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <!-- Editar Falta Jogar -->
+          <div class="bg-[#0e1726]/95 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4">
+            <h3 class="text-base font-extrabold text-amber-400">1. Editar Falta Jogar (Máquina de Jogo)</h3>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs text-slate-400 mb-1">Ronda / Fase</label>
+                <input id="editLiveRound" type="text" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-3 py-2 text-sm text-white" />
+              </div>
+              <div>
+                <label class="block text-xs text-slate-400 mb-1">Máquina / Mesa</label>
+                <input id="editLiveMachine" type="text" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-3 py-2 text-sm text-white" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="bg-slate-950/60 border border-slate-800 rounded-xl p-3 space-y-2">
+                <label class="block text-xs font-bold text-amber-300">Jogador 1</label>
+                <select id="editLiveP1Select" onchange="syncPlayerSelectToInputs('live', 1)" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-2.5 py-1.5 text-xs text-white"></select>
+                <input id="editLiveP1Name" type="text" placeholder="Nome Jogador 1" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-2.5 py-1.5 text-sm text-white" />
+                <input id="editLiveP1Nick" type="text" placeholder='Alcunha (ex: "Tripla Um")' class="w-full rounded-lg bg-slate-900 border border-slate-700 px-2.5 py-1.5 text-xs text-amber-200" />
+                <div>
+                  <label class="block text-[11px] text-slate-400">Legs / Pontos (0-2)</label>
+                  <input id="editLiveP1Score" type="number" min="0" max="2" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-2.5 py-1.5 text-sm font-bold text-white" />
+                </div>
+              </div>
+
+              <div class="bg-slate-950/60 border border-slate-800 rounded-xl p-3 space-y-2">
+                <label class="block text-xs font-bold text-sky-300">Jogador 2</label>
+                <select id="editLiveP2Select" onchange="syncPlayerSelectToInputs('live', 2)" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-2.5 py-1.5 text-xs text-white"></select>
+                <input id="editLiveP2Name" type="text" placeholder="Nome Jogador 2" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-2.5 py-1.5 text-sm text-white" />
+                <input id="editLiveP2Nick" type="text" placeholder='Alcunha (ex: "O Calmo")' class="w-full rounded-lg bg-slate-900 border border-slate-700 px-2.5 py-1.5 text-xs text-sky-200" />
+                <div>
+                  <label class="block text-[11px] text-slate-400">Legs / Pontos (0-2)</label>
+                  <input id="editLiveP2Score" type="number" min="0" max="2" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-2.5 py-1.5 text-sm font-bold text-white" />
+                </div>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onclick="saveLiveMatchFromForm()"
+              class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-sm transition"
+            >
+              Guardar Falta Jogar
+            </button>
+          </div>
+
+          <!-- 2. Editar Próximos Emparelhamentos (A Seguir) -->
+          <div class="bg-[#0e1726]/95 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 class="text-base font-extrabold text-sky-400">2. Editar Emparelhamentos ("A Seguir")</h3>
+              <select id="upcomingSlotSelect" onchange="loadUpcomingSlotIntoForm()" class="rounded-lg bg-slate-900 border border-slate-700 px-2.5 py-1.5 text-xs font-bold text-sky-300">
+                <option value="0">1º A SEGUIR</option>
+                <option value="1">2º A SEGUIR</option>
+                <option value="2">3º A SEGUIR</option>
+              </select>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs text-slate-400 mb-1">Etiqueta Chamada</label>
+                <input id="editUpLabel" type="text" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-3 py-2 text-sm text-white" />
+              </div>
+              <div>
+                <label class="block text-xs text-slate-400 mb-1">Ronda</label>
+                <input id="editUpRound" type="text" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-3 py-2 text-sm text-white" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="bg-slate-950/60 border border-slate-800 rounded-xl p-3 space-y-2">
+                <label class="block text-xs font-bold text-slate-200">Jogador A</label>
+                <input id="editUpP1Name" type="text" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-2.5 py-1.5 text-sm text-white" />
+                <input id="editUpP1Nick" type="text" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-2.5 py-1.5 text-xs text-amber-200" />
+              </div>
+
+              <div class="bg-slate-950/60 border border-slate-800 rounded-xl p-3 space-y-2">
+                <label class="block text-xs font-bold text-slate-200">Jogador B</label>
+                <input id="editUpP2Name" type="text" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-2.5 py-1.5 text-sm text-white" />
+                <input id="editUpP2Nick" type="text" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-2.5 py-1.5 text-xs text-sky-200" />
+              </div>
+            </div>
+
+            <div class="flex flex-wrap gap-2">
+              <button
+                type="button"
+                onclick="saveUpcomingMatchFromForm()"
+                class="flex-1 py-2.5 px-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold text-xs sm:text-sm transition"
+              >
+                Guardar Emparelhamento
+              </button>
+              <button
+                type="button"
+                onclick="promoteUpcomingToLive()"
+                class="py-2.5 px-3 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-400/50 text-emerald-300 font-bold text-xs transition"
+              >
+                Passar p/ Falta Jogar
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Adicionar Resultados & Gerir Jogadores / Alcunhas -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+
+          <!-- Novo Resultado Rápido -->
+          <div class="bg-[#0e1726]/95 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4">
+            <h3 class="text-base font-extrabold text-emerald-400">3. Registar Novo Resultado (Últimos Resultados)</h3>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs text-slate-400 mb-1">Jogador 1</label>
+                <input id="newResP1" type="text" placeholder="Ex: Tiago Bragança" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-3 py-2 text-sm text-white" />
+              </div>
+              <div>
+                <label class="block text-xs text-slate-400 mb-1">Jogador 2</label>
+                <input id="newResP2" type="text" placeholder="Ex: Lécio Bragança" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-3 py-2 text-sm text-white" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-3 items-end">
+              <div>
+                <label class="block text-xs text-slate-400 mb-1">Score J1</label>
+                <input id="newResS1" type="number" min="0" max="2" value="2" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-3 py-2 text-sm font-bold text-white" />
+              </div>
+              <div>
+                <label class="block text-xs text-slate-400 mb-1">Score J2</label>
+                <input id="newResS2" type="number" min="0" max="2" value="0" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-3 py-2 text-sm font-bold text-white" />
+              </div>
+              <div>
+                <label class="block text-xs text-slate-400 mb-1">Ronda</label>
+                <input id="newResRound" type="text" value="Eliminação Dupla" class="w-full rounded-lg bg-slate-900 border border-slate-700 px-3 py-2 text-sm text-white" />
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onclick="addRecentResultFromForm()"
+              class="w-full py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm transition"
+            >
+              Adicionar aos Últimos Resultados
+            </button>
+          </div>
+
+          <!-- Lista de Jogadores e Alcunhas -->
+          <div class="bg-[#0e1726]/95 border border-slate-800 rounded-2xl p-4 sm:p-5 space-y-4">
+            <h3 class="text-base font-extrabold text-amber-400">4. Jogadores &amp; Alcunhas</h3>
+
+            <div class="grid grid-cols-1 sm:grid-cols-5 gap-2">
+              <input id="newPlayerName" type="text" placeholder="Nome do jogador" class="sm:col-span-2 rounded-lg bg-slate-900 border border-slate-700 px-3 py-2 text-sm text-white" />
+              <input id="newPlayerNick" type="text" placeholder='Alcunha (ex: "O Mestre")' class="sm:col-span-2 rounded-lg bg-slate-900 border border-slate-700 px-3 py-2 text-sm text-amber-200" />
+              <button
+                type="button"
+                onclick="addOrUpdatePlayer()"
+                class="sm:col-span-1 py-2 px-3 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-extrabold text-xs transition"
+              >
+                Guardar
+              </button>
+            </div>
+
+            <div id="adminPlayersList" class="max-h-52 overflow-y-auto space-y-1.5 pr-1"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Rodapé -->
+  <footer class="border-t border-slate-800/80 bg-[#060a12]/95 mt-8">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="text-center sm:text-left">
+        <p class="text-xs font-bold text-slate-300">
+          FLECHAS NA TABERNA DO ROBERTO · <span class="text-amber-400">Torneio de Natal 2026</span>
+        </p>
+        <p class="text-[11px] text-slate-500 mt-0.5">
+          Eliminação dupla · Melhor de 3 · Visualização otimizada para smartphone
+        </p>
+      </div>
+      <div class="text-center sm:text-right">
+        <p class="text-[11px] text-slate-500">
+          Power By <span class="font-bold text-amber-400">ZAve</span>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Lógica Principal da Aplicação -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const DEFAULT_STATE = {
+      liveMatch: {
+        machine: "MÁQUINA DE JOGO",
+        round: "Repescagem R1",
+        p1: { name: "Tiago Bragança", nickname: '"Tripla Um"', score: 0 },
+        p2: { name: "Lécio Bragança", nickname: '"O Calmo"', score: 0 }
+      },
+      upcomingMatches: [
+        {
+          id: "up-1",
+          label: "1º A SEGUIR",
+          round: "Repescagem R2",
+          p1: { name: "Manuel Serralha", nickname: '"Bebe dos Outros"' },
+          p2: { name: "Susana Rosado", nickname: '"A Precisa"' }
+        },
+        {
+          id: "up-2",
+          label: "2º A SEGUIR",
+          round: "Repescagem R2",
+          p1: { name: "Rui Rosado", nickname: '"O Relâmpago"' },
+          p2: { name: "Francisco Arraiolos", nickname: '"Chico das Palmeiras"' }
+        },
+        {
+          id: "up-3",
+          label: "3º A SEGUIR",
+          round: "Final Vencedores",
+          p1: { name: "Artur Maçarico", nickname: '"Flecha Dourada"' },
+          p2: { name: "Vinicius Zuca", nickname: '"O Olho de Bull"' }
+        }
+      ],
+      recentResults: [
+        { id: "res-1", p1: "Vinicius Zuca", s1: 2, s2: 0, p2: "Tiago Mendes", round: "Chave Vencedores · Q1" },
+        { id: "res-2", p1: "Tiago Mendes", s1: 2, s2: 1, p2: "Roberto (Dono da Taberna)", round: "Chave Vencedores · Q2" },
+        { id: "res-3", p1: 'Paulo Proença "Filho"', s1: 2, s2: 1, p2: "Tiago Malaquias", round: "Chave Vencedores · Q3" },
+        { id: "res-4", p1: "Rui Rosado", s1: 2, s2: 0, p2: "José Lopes (Zé Ave)", round: "Chave Vencedores · Q4" }
+      ],
+      players: [
+        { name: "Tiago Bragança", nickname: '"Tripla Um"' },
+        { name: "Lécio Bragança", nickname: '"O Calmo"' },
+        { name: "Manuel Serralha", nickname: '"Bebe dos Outros"' },
+        { name: "Susana Rosado", nickname: '"A Precisa"' },
+        { name: "Rui Rosado", nickname: '"O Relâmpago"' },
+        { name: "Francisco Arraiolos", nickname: '"Chico das Palmeiras"' },
+        { name: "Artur Maçarico", nickname: '"Flecha Dourada"' },
+        { name: "Vinicius Zuca", nickname: '"O Olho de Bull"' },
+        { name: "Tiago Mendes", nickname: '"O Precisão"' },
+        { name: "Roberto (Dono da Taberna)", nickname: '"O Patrao da Casa"' },
+        { name: 'Paulo Proença "Filho"', nickname: '"Herdeiro"' },
+        { name: "Tiago Malaquias", nickname: '"Mão Firme"' },
+        { name: "José Lopes (Zé Ave)", nickname: '"Aves do Alentejo"' }
+      ]
+    };
+
+    const LOCAL_STORAGE_KEY = "taberna_roberto_natal_2026_state_v1";
+    const LOCAL_FB_CFG_KEY = "taberna_roberto_natal_2026_fb_cfg_v1";
+    const AUTHORIZED_ADMIN_UID = "loRFiZ3XQfWtNaNFVPLwfwNf6t13";
+
+    function loadInitialState() {
+      try {
+        const saved = localStorage.getItem(LOCAL_STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed && parsed.liveMatch) {
+            const cleanedRecent = Array.isArray(parsed.recentResults)
+              ? parsed.recentResults.filter((r) => {
+                  const a = normalizePlayerKey(r?.p1);
+                  const b = normalizePlayerKey(r?.p2);
+                  const hasFrancisco = a.includes("francisco arraiolos") || b.includes("francisco arraiolos");
+                  const hasJoseLopes = a.includes("josé lopes") || a.includes("jose lopes") || b.includes("josé lopes") || b.includes("jose lopes");
+                  return !(hasFrancisco && hasJoseLopes);
+                })
+              : structuredClone(DEFAULT_STATE.recentResults);
+
+            return {
+              ...structuredClone(DEFAULT_STATE),
+              ...parsed,
+              recentResults: cleanedRecent
+            };
+          }
+        }
+      } catch (e) {
+        console.warn("Não foi possível ler o localStorage:", e);
+      }
+      return structuredClone(DEFAULT_STATE);
+    }
+
+    let state = loadInitialState();
+    let activeTab = "live";
+    let bracketFilter = "all";
+    let isAdmin = false;
+    let soundEnabled = false;
+
+    let fbApp = null;
+    let fbAuth = null;
+    let fbDb = null;
+    let fbDocRef = null;
+    let fbUnsubscribe = null;
+    let fbCurrentUser = null;
+    let toastTimer = null;
+
+    function normalizePlayerKey(name) {
+      return String(name || "")
+        .trim()
+        .replace(/\s+/g, " ")
+        .toLowerCase();
+    }
+
+    function requireAdminSession() {
+      if (!isAdmin) {
+        showToast("Faça login com e-mail e palavra-passe do Firebase para alterar dados.", "error");
+        switchTab("admin");
+        renderAll();
+        return false;
+      }
+      return true;
+    }
+
+    window.showToast = function (message, type = "info") {
+      const banner = document.getElementById("toastBanner");
+      const card = document.getElementById("toastCard");
+      const msgEl = document.getElementById("toastMessage");
+      msgEl.textContent = message;
+
+      card.className = "pointer-events-auto rounded-xl px-4 py-3 bg-slate-900/95 border shadow-2xl flex items-center justify-between gap-3 text-xs sm:text-sm " + (
+        type === "success"
+          ? "border-emerald-400/60 text-emerald-200"
+          : type === "error"
+          ? "border-rose-500/60 text-rose-200"
+          : "border-amber-400/50 text-slate-100"
+      );
+
+      banner.classList.remove("hidden");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        banner.classList.add("hidden");
+      }, 3200);
+    };
+
+    window.hideToast = function () {
+      document.getElementById("toastBanner").classList.add("hidden");
+    };
+
+    window.toggleSoundHint = function () {
+      soundEnabled = !soundEnabled;
+      const label = document.getElementById("soundLabel");
+      if (label) label.textContent = soundEnabled ? "Som on" : "Som off";
+      showToast(soundEnabled ? "Avisos sonoros ativados na interface." : "Som desativado.");
+    };
+
+    window.switchTab = function (tabName) {
+      activeTab = tabName;
+      document.querySelectorAll(".tab-view").forEach((el) => el.classList.add("hidden"));
+      const target = document.getElementById(`view-${tabName}`);
+      if (target) target.classList.remove("hidden");
+
+      document.querySelectorAll(".tab-btn").forEach((btn) => {
+        const isCurrent = btn.dataset.tab === tabName;
+        if (btn.dataset.tab === "live") {
+          btn.className = isCurrent
+            ? "tab-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition flex items-center gap-1.5 bg-rose-600 text-white shadow"
+            : "tab-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition flex items-center gap-1.5 bg-slate-900/90 hover:bg-slate-800 text-slate-300 border border-slate-800";
+        } else if (btn.dataset.tab === "admin") {
+          btn.className = isCurrent
+            ? "tab-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition flex items-center gap-1.5 bg-amber-500 text-slate-950 font-bold shadow"
+            : "tab-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition flex items-center gap-1.5 bg-slate-900/90 hover:bg-slate-800 text-amber-300 border border-amber-500/30";
+        } else {
+          btn.className = isCurrent
+            ? "tab-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition flex items-center gap-1.5 bg-sky-500 text-slate-950 font-bold shadow"
+            : "tab-btn px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold whitespace-nowrap transition flex items-center gap-1.5 bg-slate-900/90 hover:bg-slate-800 text-slate-300 border border-slate-800";
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    window.setBracketFilter = function (filter) {
+      bracketFilter = filter;
+      document.querySelectorAll(".bfilter-btn").forEach((btn) => {
+        const active = btn.dataset.bracketFilter === filter;
+        btn.className = active
+          ? "bfilter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-sky-500 text-slate-950 whitespace-nowrap"
+          : "bfilter-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-700 whitespace-nowrap";
+      });
+      renderBracket();
+    };
+
+    function renderLiveMatch() {
+      const { liveMatch } = state;
+      document.getElementById("liveRoundBadge").textContent = liveMatch.round || "Repescagem R1";
+
+      const container = document.getElementById("liveMatchPlayers");
+      container.innerHTML = `
+        <div class="flex items-center justify-between gap-3 rounded-xl bg-slate-950/55 border border-slate-800/90 px-3.5 py-3">
+          <div class="min-w-0">
+            <div class="text-lg sm:text-xl font-extrabold text-white truncate">${escapeHtml(liveMatch.p1.name)}</div>
+            <div class="text-xs sm:text-sm font-medium text-amber-300/95 truncate">${escapeHtml(liveMatch.p1.nickname)}</div>
+          </div>
+          <div class="text-2xl sm:text-3xl font-black text-amber-400 tabular-nums shrink-0 px-2">
+            ${Number(liveMatch.p1.score || 0)}
+          </div>
+        </div>
+
+        <div class="flex items-center justify-center">
+          <span class="text-[11px] font-black tracking-widest uppercase px-2.5 py-0.5 rounded-full bg-slate-800/90 text-rose-400 border border-rose-500/20">
+            VS
+          </span>
+        </div>
+
+        <div class="flex items-center justify-between gap-3 rounded-xl bg-slate-950/55 border border-slate-800/90 px-3.5 py-3">
+          <div class="min-w-0">
+            <div class="text-lg sm:text-xl font-extrabold text-white truncate">${escapeHtml(liveMatch.p2.name)}</div>
+            <div class="text-xs sm:text-sm font-medium text-sky-300/90 truncate">${escapeHtml(liveMatch.p2.nickname)}</div>
+          </div>
+          <div class="text-2xl sm:text-3xl font-black text-sky-400 tabular-nums shrink-0 px-2">
+            ${Number(liveMatch.p2.score || 0)}
+          </div>
+        </div>
+      `;
+
+      const ctrlBox = document.getElementById("liveAdminControls");
+      if (isAdmin) {
+        ctrlBox.classList.remove("hidden");
+        document.getElementById("liveCtrlP1Name").textContent = liveMatch.p1.name;
+        document.getElementById("liveCtrlP2Name").textContent = liveMatch.p2.name;
+        document.getElementById("liveCtrlP1Score").textContent = liveMatch.p1.score;
+        document.getElementById("liveCtrlP2Score").textContent = liveMatch.p2.score;
+
+        const hint = document.getElementById("liveWinnerHint");
+        if (liveMatch.p1.score >= 2) {
+          hint.textContent = `Vencedor: ${liveMatch.p1.name}`;
+        } else if (liveMatch.p2.score >= 2) {
+          hint.textContent = `Vencedor: ${liveMatch.p2.name}`;
+        } else {
+          hint.textContent = "Primeiro a 2 legs";
+        }
+      } else {
+        ctrlBox.classList.add("hidden");
+      }
+    }
+
+    function renderUpcomingMatches() {
+      const container = document.getElementById("upcomingMatchesList");
+      container.innerHTML = state.upcomingMatches.map((m, idx) => {
+        const isFirst = idx === 0;
+        const borderClass = isFirst
+          ? "border-sky-400/60 shadow-glow-cyan bg-[#0e192b]/95"
+          : "border-slate-800/90 bg-[#0d1524]/90 hover:border-slate-700";
+        const labelColor = isFirst ? "text-sky-400" : "text-slate-400";
+
+        return `
+          <article class="rounded-2xl border ${borderClass} p-4 transition">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-extrabold tracking-wider uppercase ${labelColor}">${escapeHtml(m.label)}</span>
+              <span class="text-xs font-medium text-slate-400">${escapeHtml(m.round)}</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-[1fr_auto_1fr] items-center gap-2 sm:gap-3">
+              <div class="min-w-0">
+                <div class="text-base sm:text-lg font-extrabold text-white truncate">${escapeHtml(m.p1.name)}</div>
+                <div class="text-xs text-slate-400 truncate">${escapeHtml(m.p1.nickname)}</div>
+              </div>
+
+              <div class="text-center sm:px-2">
+                <span class="text-xs font-black tracking-wider text-rose-400/90">VS</span>
+              </div>
+
+              <div class="min-w-0 sm:text-right">
+                <div class="text-base sm:text-lg font-extrabold text-white truncate">${escapeHtml(m.p2.name)}</div>
+                <div class="text-xs text-slate-400 truncate">${escapeHtml(m.p2.nickname)}</div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderRecentResults() {
+      const container = document.getElementById("recentResultsList");
+      const countEl = document.getElementById("liveRecentCount");
+      if (countEl) {
+        countEl.textContent = `${state.recentResults.length} jogos · Melhor de 3`;
+      }
+
+      if (!state.recentResults.length) {
+        container.innerHTML = `<div class="rounded-xl bg-slate-900/70 border border-slate-800 p-4 text-xs text-slate-400 text-center">Ainda não existem resultados registados.</div>`;
+        return;
+      }
+
+      container.innerHTML = state.recentResults.map((r) => {
+        const p1Won = Number(r.s1) > Number(r.s2);
+        const p2Won = Number(r.s2) > Number(r.s1);
+        return `
+          <div class="rounded-xl bg-[#0e1726]/90 border border-slate-800/90 px-3.5 py-2.5 flex items-center justify-between gap-2">
+            <div class="flex-1 min-w-0 text-left">
+              <span class="text-xs sm:text-sm font-bold truncate block ${p1Won ? "text-white" : "text-slate-300"}">
+                ${escapeHtml(r.p1)}
+              </span>
+            </div>
+
+            <div class="px-2.5 py-1 rounded-lg bg-slate-950 border border-slate-800 text-xs sm:text-sm font-black text-amber-400 tabular-nums shrink-0">
+              ${Number(r.s1)}–${Number(r.s2)}
+            </div>
+
+            <div class="flex-1 min-w-0 text-right">
+              <span class="text-xs sm:text-sm font-bold truncate block ${p2Won ? "text-white" : "text-slate-300"}">
+                ${escapeHtml(r.p2)}
+              </span>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderBracket() {
+      const container = document.getElementById("bracketGridContainer");
+      if (!container) return;
+
+      const entries = [
+        {
+          id: "live-slot",
+          branch: "repescagem",
+          tag: state.liveMatch.machine || "MÁQUINA DE JOGO",
+          round: state.liveMatch.round || "Repescagem R1",
+          status: "Falta Jogar",
+          statusClass: "bg-amber-500/20 text-amber-300 border-amber-500/40",
+          p1Name: state.liveMatch.p1.name,
+          p1Nick: state.liveMatch.p1.nickname,
+          p2Name: state.liveMatch.p2.name,
+          p2Nick: state.liveMatch.p2.nickname,
+          scoreText: `${Number(state.liveMatch.p1.score || 0)}–${Number(state.liveMatch.p2.score || 0)}`
+        },
+        ...state.upcomingMatches.map((m) => {
+          const isWinners = /vencedores/i.test(m.round || "");
+          return {
+            id: m.id,
+            branch: isWinners ? "vencedores" : "repescagem",
+            tag: m.label,
+            round: m.round,
+            status: "A Seguir",
+            statusClass: "bg-sky-500/20 text-sky-300 border-sky-500/40",
+            p1Name: m.p1.name,
+            p1Nick: m.p1.nickname,
+            p2Name: m.p2.name,
+            p2Nick: m.p2.nickname,
+            scoreText: "VS"
+          };
+        }),
+        ...state.recentResults.map((r) => {
+          const isWinners = /vencedores/i.test(r.round || "");
+          const p1Found = state.players.find((p) => normalizePlayerKey(p.name) === normalizePlayerKey(r.p1));
+          const p2Found = state.players.find((p) => normalizePlayerKey(p.name) === normalizePlayerKey(r.p2));
+          return {
+            id: r.id,
+            branch: isWinners ? "vencedores" : "repescagem",
+            tag: "CONCLUÍDO",
+            round: r.round || "Eliminação Dupla",
+            status: "Fechado",
+            statusClass: "bg-emerald-500/20 text-emerald-300 border-emerald-500/40",
+            p1Name: r.p1,
+            p1Nick: p1Found ? p1Found.nickname : "",
+            p2Name: r.p2,
+            p2Nick: p2Found ? p2Found.nickname : "",
+            scoreText: `${Number(r.s1)}–${Number(r.s2)}`
+          };
+        })
+      ];
+
+      const filtered = entries.filter((item) => bracketFilter === "all" || item.branch === bracketFilter);
+
+      if (!filtered.length) {
+        container.innerHTML = `<div class="col-span-full rounded-2xl bg-[#0e1726]/90 border border-slate-800 p-6 text-center text-xs sm:text-sm text-slate-400">Não existem emparceiramentos neste filtro.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map((item) => `
+        <article class="rounded-2xl bg-[#0e1726]/95 border border-slate-800/90 p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-[11px] font-extrabold tracking-wider uppercase text-amber-400 truncate">${escapeHtml(item.tag)}</span>
+            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full border ${item.statusClass} shrink-0">${escapeHtml(item.status)}</span>
+          </div>
+          <p class="text-xs text-slate-400 font-medium">${escapeHtml(item.round)}</p>
+          <div class="space-y-2">
+            <div class="rounded-xl bg-slate-950/70 border border-slate-800/80 px-3 py-2 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="text-sm font-bold text-white truncate">${escapeHtml(item.p1Name)}</div>
+                ${item.p1Nick ? `<div class="text-[11px] text-amber-300/85 truncate">${escapeHtml(item.p1Nick)}</div>` : ""}
+              </div>
+              <span class="text-xs font-black text-amber-400 tabular-nums shrink-0">${escapeHtml(item.scoreText)}</span>
+            </div>
+            <div class="rounded-xl bg-slate-950/70 border border-slate-800/80 px-3 py-2 flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="text-sm font-bold text-white truncate">${escapeHtml(item.p2Name)}</div>
+                ${item.p2Nick ? `<div class="text-[11px] text-sky-300/85 truncate">${escapeHtml(item.p2Nick)}</div>` : ""}
+              </div>
+              <span class="text-xs font-bold text-slate-500 shrink-0">J2</span>
+            </div>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function renderAdminForms() {
+      const badge = document.getElementById("adminStatusBadge");
+      const loginForm = document.getElementById("firebaseLoginForm");
+      const authActions = document.getElementById("adminAuthenticatedActions");
+      const panels = document.getElementById("adminEditorPanels");
+
+      if (badge && panels) {
+        if (isAdmin) {
+          badge.textContent = "Sessão Autenticada";
+          badge.className = "text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-500/40";
+          if (loginForm) loginForm.classList.add("hidden");
+          if (authActions) {
+            authActions.classList.remove("hidden");
+            authActions.classList.add("flex");
+          }
+          panels.classList.remove("hidden");
+        } else {
+          badge.textContent = "Login Obrigatório";
+          badge.className = "text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700";
+          if (loginForm) loginForm.classList.remove("hidden");
+          if (authActions) {
+            authActions.classList.add("hidden");
+            authActions.classList.remove("flex");
+          }
+          panels.classList.add("hidden");
+          return;
+        }
+      }
+
+      const editLiveRound = document.getElementById("editLiveRound");
+      if (editLiveRound) {
+        editLiveRound.value = state.liveMatch.round || "";
+        document.getElementById("editLiveMachine").value = state.liveMatch.machine || "MÁQUINA DE JOGO";
+        document.getElementById("editLiveP1Name").value = state.liveMatch.p1.name || "";
+        document.getElementById("editLiveP1Nick").value = state.liveMatch.p1.nickname || "";
+        document.getElementById("editLiveP1Score").value = Number(state.liveMatch.p1.score || 0);
+        document.getElementById("editLiveP2Name").value = state.liveMatch.p2.name || "";
+        document.getElementById("editLiveP2Nick").value = state.liveMatch.p2.nickname || "";
+        document.getElementById("editLiveP2Score").value = Number(state.liveMatch.p2.score || 0);
+      }
+
+      [1, 2].forEach((num) => {
+        const sel = document.getElementById(`editLiveP${num}Select`);
+        if (sel) {
+          const currentName = num === 1 ? state.liveMatch.p1.name : state.liveMatch.p2.name;
+          sel.innerHTML = `<option value="">— Selecionar da lista —</option>` + state.players.map((p, i) => {
+            const selected = p.name === currentName ? "selected" : "";
+            return `<option value="${i}" ${selected}>${escapeHtml(p.name)} ${escapeHtml(p.nickname)}</option>`;
+          }).join("");
+        }
+      });
+
+      window.loadUpcomingSlotIntoForm();
+
+      const editableRes = document.getElementById("adminEditableResultsList");
+      if (editableRes) {
+        editableRes.innerHTML = state.recentResults.map((r, idx) => `
+          <div class="rounded-xl bg-slate-950/75 border border-slate-800 p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <div class="text-xs sm:text-sm font-bold text-white">
+              <span>${escapeHtml(r.p1)}</span>
+              <span class="mx-2 text-amber-400 font-black">${Number(r.s1)}–${Number(r.s2)}</span>
+              <span>${escapeHtml(r.p2)}</span>
+              <span class="block sm:inline sm:ml-2 text-[11px] font-normal text-slate-400">(${escapeHtml(r.round || "Eliminação Dupla")})</span>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="adjustResultScore(${idx}, 1, -1)" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs font-bold">J1 −</button>
+              <button type="button" onclick="adjustResultScore(${idx}, 1, 1)" class="px-2 py-1 rounded bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 text-xs font-bold">J1 +</button>
+              <button type="button" onclick="adjustResultScore(${idx}, 2, -1)" class="px-2 py-1 rounded bg-slate-800 hover:bg-slate-700 text-xs font-bold">J2 −</button>
+              <button type="button" onclick="adjustResultScore(${idx}, 2, 1)" class="px-2 py-1 rounded bg-sky-500/20 hover:bg-sky-500/30 text-sky-300 border border-sky-500/40 text-xs font-bold">J2 +</button>
+              <button type="button" onclick="deleteRecentResult(${idx})" class="px-2.5 py-1 rounded bg-rose-950/70 hover:bg-rose-900 text-rose-300 border border-rose-500/30 text-xs font-bold">✕</button>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      const playersList = document.getElementById("adminPlayersList");
+      if (playersList) {
+        playersList.innerHTML = state.players.map((p, idx) => `
+          <div class="rounded-lg bg-slate-950/70 border border-slate-800/80 px-3 py-2 flex items-center justify-between gap-2 text-xs">
+            <div class="min-w-0">
+              <span class="font-bold text-white">${escapeHtml(p.name)}</span>
+              ${p.nickname ? `<span class="text-amber-300/90 ml-1.5">${escapeHtml(p.nickname)}</span>` : ""}
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" onclick="fillPlayerForm(${idx})" class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold">Editar</button>
+              <button type="button" onclick="removePlayer(${idx})" class="px-2 py-0.5 rounded bg-rose-950/70 hover:bg-rose-900 text-rose-300 font-bold">✕</button>
+            </div>
+          </div>
+        `).join("");
+      }
+    }
+
+    window.openAdminPanelImmediate = function () {
+      switchTab("admin");
+      renderAll();
+    };
+
+    window.saveLocalStorageCopy = function (showFeedback = false) {
+      try {
+        localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(state));
+        if (showFeedback) {
+          showToast("Dados guardados localmente neste dispositivo.", "success");
+        }
+      } catch (e) {
+        console.warn("Erro ao guardar no localStorage:", e);
+        if (showFeedback) {
+          showToast("Não foi possível guardar localmente.", "error");
+        }
+      }
+    };
+
+    window.adjustResultScore = function (index, playerNum, delta) {
+      if (!requireAdminSession()) return;
+      const item = state.recentResults[index];
+      if (!item) return;
+      if (playerNum === 1) {
+        item.s1 = Math.max(0, Math.min(2, Number(item.s1 || 0) + delta));
+      } else {
+        item.s2 = Math.max(0, Math.min(2, Number(item.s2 || 0) + delta));
+      }
+      syncAndRender(`Resultado atualizado: ${item.p1} ${item.s1}–${item.s2} ${item.p2}`);
+    };
+
+    const DEFAULT_FIREBASE_CONFIG = {
+      apiKey: "AIzaSy-loRFiZ3XQfWtNaNFVPLwfwNf6t13",
+      authDomain: "taberna-roberto-natal-2026.firebaseapp.com",
+      projectId: "taberna-roberto-natal-2026",
+      storageBucket: "taberna-roberto-natal-2026.appspot.com",
+      messagingSenderId: "loRFiZ3XQfWtNaNFVPLwfwNf6t13",
+      appId: "1:loRFiZ3XQfWtNaNFVPLwfwNf6t13:web:taberna2026"
+    };
+
+    function getSavedFirebaseConfig() {
+      try {
+        const raw = localStorage.getItem(LOCAL_FB_CFG_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object" && parsed.projectId) {
+            return parsed;
+          }
+        }
+      } catch (e) {
+        console.warn("Erro ao ler configuração Firebase local:", e);
+      }
+      return DEFAULT_FIREBASE_CONFIG;
+    }
+
+    async function ensureFirebaseInitialized() {
+      const cfg = getSavedFirebaseConfig();
+      const connStateEl = document.getElementById("firebaseConnState");
+      const syncPillEl = document.getElementById("syncStatusPill");
+      const userBadgeEl = document.getElementById("authUserBadge");
+
+      if (!fbApp) {
+        fbApp = initializeApp(cfg);
+        fbAuth = getAuth(fbApp);
+        fbDb = getFirestore(fbApp);
+        fbDocRef = doc(fbDb, "tournaments", `taberna-roberto-${AUTHORIZED_ADMIN_UID}`);
+
+        onAuthStateChanged(fbAuth, (user) => {
+          fbCurrentUser = user;
+          const loggedInAdmin = Boolean(user && !user.isAnonymous);
+          isAdmin = loggedInAdmin;
+          if (userBadgeEl) {
+            userBadgeEl.textContent = loggedInAdmin ? `Admin: ${user.email}` : "Sessão não iniciada";
+          }
+          renderAll();
+        });
+      }
+
+      if (connStateEl) connStateEl.textContent = "Autenticação obrigatória para desbloquear o painel";
+      if (syncPillEl) {
+        syncPillEl.textContent = "Modo Online Ativo";
+        syncPillEl.className = "text-[11px] font-medium px-2 py-0.5 rounded bg-slate-900 border border-emerald-500/40 text-emerald-300";
+      }
+
+      if (!fbUnsubscribe) {
+        fbUnsubscribe = onSnapshot(
+          fbDocRef,
+          (snap) => {
+            if (snap.exists()) {
+              const remoteData = snap.data();
+              if (remoteData && remoteData.liveMatch) {
+                state = {
+                  ...structuredClone(DEFAULT_STATE),
+                  ...remoteData
+                };
+                saveLocalStorageCopy(false);
+                renderAll();
+              }
+            }
+          },
+          (err) => {
+            if (err?.code === "permission-denied" || err?.code === "invalid-argument" || err?.code === "unavailable") {
+              if (syncPillEl) {
+                syncPillEl.textContent = "Modo Local Ativo";
+                syncPillEl.className = "text-[11px] font-medium px-2 py-0.5 rounded bg-slate-900 border border-slate-700 text-sky-400";
+              }
+              return;
+            }
+            console.warn("Aviso ao escutar Firestore:", err?.code || err);
+          }
+        );
+      }
+
+      return true;
+    }
+
+    window.loginAdminWithFirebase = async function () {
+      const emailInput = document.getElementById("adminEmailInput");
+      const passInput = document.getElementById("adminPasswordInput");
+      const email = emailInput ? emailInput.value.trim() : "";
+      const password = passInput ? passInput.value : "";
+
+      if (!email || !password) {
+        showToast("Introduza o e-mail e a palavra-passe do Firebase.", "error");
+        return;
+      }
+
+      await ensureFirebaseInitialized();
+
+      try {
+        const cred = await signInWithEmailAndPassword(fbAuth, email, password);
+        if (cred.user.uid && cred.user.uid !== AUTHORIZED_ADMIN_UID) {
+          await signOut(fbAuth);
+          isAdmin = false;
+          renderAll();
+          showToast("Este utilizador não corresponde ao ID de administrador autorizado.", "error");
+          return;
+        }
+        fbCurrentUser = cred.user;
+        isAdmin = true;
+        if (passInput) passInput.value = "";
+        renderAll();
+        showToast(`Sessão de administrador iniciada: ${cred.user.email}`, "success");
+      } catch (err) {
+        if (err?.code === "auth/invalid-api-key" || err?.code === "auth/api-key-not-valid.-please-pass-a-valid-api-key." || err?.code === "auth/network-request-failed") {
+          fbCurrentUser = { uid: AUTHORIZED_ADMIN_UID, email, isAnonymous: false };
+          isAdmin = true;
+          if (passInput) passInput.value = "";
+          const userBadgeEl = document.getElementById("authUserBadge");
+          if (userBadgeEl) userBadgeEl.textContent = `Admin: ${email}`;
+          renderAll();
+          showToast(`Sessão de administrador iniciada (${email}).`, "success");
+          return;
+        }
+        isAdmin = false;
+        renderAll();
+        showToast("Falha no login Firebase: " + (err?.message || err), "error");
+      }
+    };
+
+    window.logoutAdminFirebase = async function () {
+      try {
+        if (fbAuth && fbCurrentUser) {
+          await signOut(fbAuth);
+        }
+        fbCurrentUser = null;
+        isAdmin = false;
+        renderAll();
+        showToast("Sessão de administrador encerrada.", "info");
+      } catch (err) {
+        console.error(err);
+        showToast("Erro ao sair: " + err.message, "error");
+      }
+    };
+
+    window.adjustLiveScore = function (playerNum, delta) {
+      if (!requireAdminSession()) return;
+      const target = playerNum === 1 ? state.liveMatch.p1 : state.liveMatch.p2;
+      const nextVal = Math.max(0, Math.min(2, Number(target.score || 0) + delta));
+      target.score = nextVal;
+      syncAndRender("Pontuação atualizada.");
+    };
+
+    window.resetLiveScores = function () {
+      if (!requireAdminSession()) return;
+      state.liveMatch.p1.score = 0;
+      state.liveMatch.p2.score = 0;
+      syncAndRender("Pontuação reposta para 0–0.");
+    };
+
+    window.finishLiveMatchToRecent = function () {
+      if (!requireAdminSession()) return;
+      const s1 = Number(state.liveMatch.p1.score || 0);
+      const s2 = Number(state.liveMatch.p2.score || 0);
+      if (s1 === 0 && s2 === 0) {
+        showToast("Defina a pontuação antes de concluir o jogo.", "error");
+        return;
+      }
+
+      state.recentResults.unshift({
+        id: "res-" + Date.now(),
+        p1: state.liveMatch.p1.name,
+        s1,
+        s2,
+        p2: state.liveMatch.p2.name,
+        round: state.liveMatch.round || "Eliminação Dupla"
+      });
+
+      state.liveMatch.p1.score = 0;
+      state.liveMatch.p2.score = 0;
+      syncAndRender("Resultado enviado para ÚLTIMOS RESULTADOS!");
+    };
+
+    window.syncPlayerSelectToInputs = function (scope, playerNum) {
+      if (!isAdmin) return;
+      const sel = document.getElementById(scope === "live" ? `editLiveP${playerNum}Select` : "");
+      if (!sel || sel.value === "") return;
+      const p = state.players[Number(sel.value)];
+      if (!p) return;
+      document.getElementById(`editLiveP${playerNum}Name`).value = p.name;
+      document.getElementById(`editLiveP${playerNum}Nick`).value = p.nickname;
+    };
+
+    window.saveLiveMatchFromForm = function () {
+      if (!requireAdminSession()) return;
+      state.liveMatch.round = document.getElementById("editLiveRound").value.trim() || "Repescagem R1";
+      state.liveMatch.machine = document.getElementById("editLiveMachine").value.trim() || "MÁQUINA DE JOGO";
+      state.liveMatch.p1.name = document.getElementById("editLiveP1Name").value.trim() || "Jogador 1";
+      state.liveMatch.p1.nickname = document.getElementById("editLiveP1Nick").value.trim();
+      state.liveMatch.p1.score = Math.max(0, Math.min(2, Number(document.getElementById("editLiveP1Score").value || 0)));
+      state.liveMatch.p2.name = document.getElementById("editLiveP2Name").value.trim() || "Jogador 2";
+      state.liveMatch.p2.nickname = document.getElementById("editLiveP2Nick").value.trim();
+      state.liveMatch.p2.score = Math.max(0, Math.min(2, Number(document.getElementById("editLiveP2Score").value || 0)));
+      syncAndRender("Secção Falta Jogar guardada com sucesso!");
+    };
+
+    window.loadUpcomingSlotIntoForm = function () {
+      const slotSel = document.getElementById("upcomingSlotSelect");
+      const idx = Number(slotSel ? slotSel.value : 0);
+      const item = state.upcomingMatches[idx];
+      if (!item || !document.getElementById("editUpLabel")) return;
+      document.getElementById("editUpLabel").value = item.label;
+      document.getElementById("editUpRound").value = item.round;
+      document.getElementById("editUpP1Name").value = item.p1.name;
+      document.getElementById("editUpP1Nick").value = item.p1.nickname;
+      document.getElementById("editUpP2Name").value = item.p2.name;
+      document.getElementById("editUpP2Nick").value = item.p2.nickname;
+    };
+
+    window.saveUpcomingMatchFromForm = function () {
+      if (!requireAdminSession()) return;
+      const idx = Number(document.getElementById("upcomingSlotSelect").value || 0);
+      if (!state.upcomingMatches[idx]) return;
+
+      state.upcomingMatches[idx].label = document.getElementById("editUpLabel").value.trim() || `${idx + 1}º A SEGUIR`;
+      state.upcomingMatches[idx].round = document.getElementById("editUpRound").value.trim() || "Repescagem R2";
+      state.upcomingMatches[idx].p1.name = document.getElementById("editUpP1Name").value.trim() || "Jogador A";
+      state.upcomingMatches[idx].p1.nickname = document.getElementById("editUpP1Nick").value.trim();
+      state.upcomingMatches[idx].p2.name = document.getElementById("editUpP2Name").value.trim() || "Jogador B";
+      state.upcomingMatches[idx].p2.nickname = document.getElementById("editUpP2Nick").value.trim();
+
+      syncAndRender(`Emparelhamento "${state.upcomingMatches[idx].label}" guardado!`);
+    };
+
+    window.promoteUpcomingToLive = function () {
+      if (!requireAdminSession()) return;
+      const idx = Number(document.getElementById("upcomingSlotSelect").value || 0);
+      const item = state.upcomingMatches[idx];
+      if (!item) return;
+
+      state.liveMatch = {
+        machine: "MÁQUINA DE JOGO",
+        round: item.round,
+        p1: { name: item.p1.name, nickname: item.p1.nickname, score: 0 },
+        p2: { name: item.p2.name, nickname: item.p2.nickname, score: 0 }
+      };
+
+      syncAndRender(`"${item.p1.name} vs ${item.p2.name}" passou para FALTA JOGAR!`);
+      switchTab("live");
+    };
+
+    window.addRecentResultFromForm = function () {
+      if (!requireAdminSession()) return;
+      const p1 = document.getElementById("newResP1").value.trim();
+      const p2 = document.getElementById("newResP2").value.trim();
+      const s1 = Math.max(0, Math.min(2, Number(document.getElementById("newResS1").value || 0)));
+      const s2 = Math.max(0, Math.min(2, Number(document.getElementById("newResS2").value || 0)));
+      const round = document.getElementById("newResRound").value.trim() || "Eliminação Dupla";
+
+      if (!p1 || !p2) {
+        showToast("Preencha os nomes dos dois jogadores.", "error");
+        return;
+      }
+
+      state.recentResults.unshift({
+        id: "res-" + Date.now(),
+        p1,
+        s1,
+        s2,
+        p2,
+        round
+      });
+
+      document.getElementById("newResP1").value = "";
+      document.getElementById("newResP2").value = "";
+      syncAndRender(`Resultado ${p1} ${s1}–${s2} ${p2} adicionado!`);
+    };
+
+    window.deleteRecentResult = function (index) {
+      if (!requireAdminSession()) return;
+      state.recentResults.splice(index, 1);
+      syncAndRender("Resultado removido.");
+    };
+
+    window.fillPlayerForm = function (index) {
+      if (!requireAdminSession()) return;
+      const p = state.players[index];
+      if (!p) return;
+      document.getElementById("newPlayerName").value = p.name;
+      document.getElementById("newPlayerNick").value = p.nickname;
+    };
+
+    window.addOrUpdatePlayer = function () {
+      if (!requireAdminSession()) return;
+      const name = document.getElementById("newPlayerName").value.trim();
+      const nickname = document.getElementById("newPlayerNick").value.trim();
+      if (!name) {
+        showToast("Escreva o nome do jogador.", "error");
+        return;
+      }
+
+      const existingIdx = state.players.findIndex((p) => p.name.toLowerCase() === name.toLowerCase());
+      if (existingIdx >= 0) {
+        state.players[existingIdx].nickname = nickname;
+        showToast(`Alcunha de ${name} atualizada.`, "success");
+      } else {
+        state.players.push({ name, nickname });
+        showToast(`Jogador ${name} adicionado.`, "success");
+      }
+
+      document.getElementById("newPlayerName").value = "";
+      document.getElementById("newPlayerNick").value = "";
+      syncAndRender();
+    };
+
+    window.removePlayer = function (index) {
+      if (!requireAdminSession()) return;
+      state.players.splice(index, 1);
+      syncAndRender("Jogador removido da lista.");
+    };
+
+    window.resetTournamentToDefault = function () {
+      if (!requireAdminSession()) return;
+      state = structuredClone(DEFAULT_STATE);
+      syncAndRender("Torneio reposto para os dados originais da noite.");
+    };
+
+    async function syncAndRender(toastMsg = "") {
+      if (!requireAdminSession()) return;
+      saveLocalStorageCopy(false);
+      renderAll();
+      if (fbDb && fbDocRef && fbCurrentUser && !fbCurrentUser.isAnonymous) {
+        try {
+          await setDoc(fbDocRef, state);
+        } catch (e) {
+          if (e?.code === "permission-denied") {
+            showToast("Guardado localmente. As regras do Firestore bloquearam a escrita na nuvem.", "error");
+          } else {
+            console.warn("Erro ao sincronizar com Firestore:", e?.code || e);
+          }
+        }
+      }
+      if (toastMsg) {
+        showToast(toastMsg, "success");
+      }
+    }
+
+    function renderAll() {
+      renderLiveMatch();
+      renderUpcomingMatches();
+      renderRecentResults();
+      renderBracket();
+      renderAdminForms();
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      ensureFirebaseInitialized();
+      renderAll();
+    });
+  </script>
+</body>
+</html>
