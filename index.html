@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flechas na Taberna do Roberto — Chave Geral & Admin</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #0b0f14;
+      color: #e6edf5;
+      line-height: 1.4;
+      -webkit-text-size-adjust: 100%;
+    }
+    header {
+      background: #111822;
+      border-bottom: 1px solid #243246;
+      padding: 12px 14px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .header-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    h1 {
+      margin: 0;
+      font-size: 1.02rem;
+    }
+    .nav {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      width: 100%;
+    }
+    .tab {
+      flex: 1 1 auto;
+      min-width: 120px;
+      background: #1a2636;
+      color: #e6edf5;
+      border: 1px solid #2c3e56;
+      padding: 9px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.84rem;
+      min-height: 40px;
+    }
+    .tab.ativa {
+      background: #f59e0b;
+      color: #0b0f14;
+      border-color: #f59e0b;
+    }
+    main {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 14px;
+    }
+    .painel {
+      display: none;
+    }
+    .painel.ativo {
+      display: block;
+    }
+    .chave-bloco {
+      margin-bottom: 24px;
+    }
+    .chave-titulo {
+      margin: 0 0 12px;
+      font-size: 1rem;
+      color: #e6edf5;
+      border-left: 4px solid #f59e0b;
+      padding-left: 10px;
+    }
+    .clube-meta {
+      margin: -6px 0 14px;
+      font-size: 0.82rem;
+      color: #93a4b8;
+    }
+    .rondas {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .ronda {
+      background: #111822;
+      border: 1px solid #243246;
+      border-radius: 8px;
+      padding: 12px;
+    }
+    .ronda h2 {
+      margin: 0 0 10px;
+      font-size: 0.85rem;
+      color: #f59e0b;
+      text-transform: uppercase;
+    }
+    .jogo {
+      background: #16202e;
+      border: 1px solid #243246;
+      border-radius: 6px;
+      padding: 9px 10px;
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+    }
+    .jogo:last-child {
+      margin-bottom: 0;
+    }
+    .jogo-topo {
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.75rem;
+      color: #93a4b8;
+      margin-bottom: 6px;
+    }
+    .linha {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 5px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.04);
+    }
+    .linha:first-of-type {
+      border-top: none;
+    }
+    .alcunha {
+      color: #93a4b8;
+      font-style: italic;
+      font-size: 0.78rem;
+    }
+    .pts {
+      font-weight: 700;
+      color: #f59e0b;
+      min-width: 18px;
+      text-align: right;
+    }
+    .clube-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      max-width: 960px;
+    }
+    .derrotado-card {
+      background: #111822;
+      border: 1px solid #3a2329;
+      border-left: 4px solid #ef4444;
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+    .derrotado-topo {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .derrotado-nome {
+      font-weight: 700;
+      font-size: 0.96rem;
+    }
+    .derrotado-badge {
+      background: rgba(239, 68, 68, 0.16);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+    .derrotado-detalhes {
+      margin-top: 6px;
+      font-size: 0.82rem;
+      color: #93a4b8;
+    }
+    .vazio-box {
+      background: #111822;
+      border: 1px solid #243246;
+      border-radius: 8px;
+      padding: 16px;
+      color: #93a4b8;
+      max-width: 520px;
+    }
+    .admin-box {
+      background: #111822;
+      border: 1px solid #243246;
+      border-radius: 8px;
+      padding: 16px;
+      max-width: 520px;
+      margin-bottom: 14px;
+    }
+    .estado-auth {
+      background: #16202e;
+      border: 1px solid #2c3e56;
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-size: 0.82rem;
+      color: #93a4b8;
+      margin-bottom: 10px;
+      word-break: break-word;
+    }
+    label {
+      display: block;
+      margin-top: 10px;
+      margin-bottom: 4px;
+      font-size: 0.85rem;
+      color: #93a4b8;
+    }
+    select, input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid #2c3e56;
+      background: #16202e;
+      color: #e6edf5;
+      font-size: 16px;
+    }
+    .pts-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .acoes {
+      margin-top: 14px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      background: #f59e0b;
+      color: #0b0f14;
+      border: none;
+      padding: 10px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 700;
+      min-height: 42px;
+    }
+    .btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+    .btn-sec {
+      background: #223146;
+      color: #e6edf5;
+      border: 1px solid #354b69;
+      padding: 10px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      min-height: 42px;
+    }
+    .btn-sec:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+    #msg, #auth-msg {
+      margin-top: 12px;
+      color: #86efac;
+      font-size: 0.88rem;
+      min-height: 20px;
+    }
+    .erro-txt {
+      color: #fca5a5 !important;
+    }
+    @media (min-width: 680px) {
+      .nav {
+        width: auto;
+      }
+      .tab {
+        flex: 0 0 auto;
+        min-width: auto;
+      }
+      main {
+        padding: 18px;
+      }
+      .rondas {
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 14px;
+      }
+      .clube-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <h1>Flechas na Taberna do Roberto</h1>
+      <nav class="nav" id="menu-principal">
+        <button type="button" id="tab-geral" class="tab ativa" data-painel="geral">Chave Geral</button>
+        <button type="button" id="tab-clube" class="tab" data-painel="clube">Clube dos Derrotados</button>
+        <button type="button" id="tab-admin" class="tab" data-painel="admin">Painel de Admin</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- QUADRO GERAL (ABRE SEMPRE NO ARRANQUE) -->
+    <section id="painel-geral" class="painel ativa">
+      <div class="chave-bloco">
+        <h2 class="chave-titulo">Chave de Vencedores</h2>
+        <div id="geral-vencedores" class="rondas"></div>
+      </div>
+      <div class="chave-bloco">
+        <h2 class="chave-titulo">Chave de Repescagem (1 derrota)</h2>
+        <div id="geral-repescagem" class="rondas"></div>
+      </div>
+    </section>
+
+    <!-- CLUBE DOS DERROTADOS (2 DERROTAS EM TEMPO REAL) -->
+    <section id="painel-clube" class="painel">
+      <div class="chave-bloco">
+        <h2 class="chave-titulo">Clube dos Derrotados (2 derrotas)</h2>
+        <div id="clube-tempo-real" class="clube-meta">Tempo real ativo · Guardado localmente neste dispositivo</div>
+        <div id="lista-derrotados" class="clube-grid"></div>
+      </div>
+    </section>
+
+    <!-- PAINEL DE ADMIN PROTEGIDO POR FIREBASE AUTH (E-MAIL + PALAVRA-PASSE + UID) -->
+    <section id="painel-admin" class="painel">
+      <div id="box-login" class="admin-box">
+        <h2 style="margin-top:0; font-size:1rem;">Login de Admin (Firebase)</h2>
+        <div id="estado-firebase" class="estado-auth">A carregar Firebase Authentication...</div>
+        <form id="form-login-admin">
+          <label for="email-admin">E-mail de Admin</label>
+          <input id="email-admin" type="email" autocomplete="username" required placeholder="admin@exemplo.com" />
+          <label for="pass-admin">Palavra-passe</label>
+          <input id="pass-admin" type="password" autocomplete="current-password" required placeholder="••••••••" />
+          <div class="acoes">
+            <button type="submit" id="btn-login" class="btn">Entrar como Admin</button>
+          </div>
+        </form>
+        <div id="auth-msg"></div>
+      </div>
+
+      <div id="box-admin-form" class="admin-box" style="display:none;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+          <h2 style="margin:0; font-size:1rem;">Alterar Resultado dos Jogos</h2>
+          <button type="button" id="btn-sair" class="btn-sec">Terminar sessão</button>
+        </div>
+        <div id="utilizador-ativo" class="estado-auth"></div>
+
+        <label for="sel-jogo">Jogo</label>
+        <select id="sel-jogo"></select>
+
+        <div class="pts-grid">
+          <div>
+            <label id="lbl-p1" for="pts1">Jogador 1</label>
+            <input id="pts1" type="number" min="0" max="2" step="1" />
+          </div>
+          <div>
+            <label id="lbl-p2" for="pts2">Jogador 2</label>
+            <input id="pts2" type="number" min="0" max="2" step="1" />
+          </div>
+        </div>
+
+        <label for="estado-jogo">Estado</label>
+        <select id="estado-jogo">
+          <option value="Registado">Registado</option>
+          <option value="Na máquina · Por jogar · Bo3">Na máquina · Por jogar · Bo3</option>
+          <option value="Por jogar · Bo3">Por jogar · Bo3</option>
+          <option value="Aguarda">Aguarda</option>
+        </select>
+
+        <div class="acoes">
+          <button type="button" id="btn-guardar" class="btn">Guardar e atualizar</button>
+          <button type="button" id="btn-repor" class="btn-sec">Repor estado inicial</button>
+        </div>
+        <div id="msg"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- SCRIPT PRINCIPAL SÍNCRONO: MENUS, CHAVES, CLUBE DOS DERROTADOS EM TEMPO REAL E ARMAZENAMENTO LOCAL -->
+  <script>
+    (function () {
+      var ADMIN_UID = "pSG0sejyLQT9GLw97M0A9u4Ijy42";
+      var STORAGE_KEY = "flechas_taberna_roberto_natal_2026_jogos";
+
+      var jogadores = {
+        tiago_b: { nome: "Tiago Bragança", alcunha: "Tripla Um" },
+        paulo_pai: { nome: 'Paulo Proença "Pai"', alcunha: "Dupla Zero" },
+        lecio_b: { nome: "Lécio Bragança", alcunha: "O Calmo" },
+        paulo_filho: { nome: 'Paulo Proença "Filho"', alcunha: "Setas de Fogo" },
+        francisco_a: { nome: "Francisco Arraiolos", alcunha: "Chico das Palmeiras" },
+        manuel_s: { nome: "Manuel Serralha", alcunha: "Bebe dos Outros" },
+        raquel_b: { nome: "Raquel Bragança", alcunha: "Rainha do Alvo" },
+        artur_m: { nome: "Artur Maçarico", alcunha: "Flecha Dourada" },
+        jose_l: { nome: "José Lopes (Zé Ave)", alcunha: "Armando Insónias" },
+        susana_r: { nome: "Susana Rosado", alcunha: "A Precisa" },
+        rui_r: { nome: "Rui Rosado", alcunha: "O Relâmpago" },
+        vinicius_z: { nome: "Vinicius Zuca", alcunha: "O Olho de Bull" },
+        joao_r: { nome: "João Rosado", alcunha: "O Fininho" },
+        tiago_m: { nome: "Tiago Mendes", alcunha: "O Canhoto" },
+        tiago_mal: { nome: "Tiago Malaquias", alcunha: "O Tubarão" },
+        roberto: { nome: "Roberto (Dono da Taberna)", alcunha: "Mão de Ferro" }
+      };
+
+      var jogosIniciais = [
+        { id: 1, chave: "vencedores", ronda: "Oitavos-de-Final", p1: "tiago_b", p2: "paulo_pai", s1: 0, s2: 2, estado: "Registado" },
+        { id: 2, chave: "vencedores", ronda: "Oitavos-de-Final", p1: "lecio_b", p2: "paulo_filho", s1: 0, s2: 2, estado: "Registado" },
+        { id: 3, chave: "vencedores", ronda: "Oitavos-de-Final", p1: "francisco_a", p2: "manuel_s", s1: 2, s2: 1, estado: "Registado" },
+        { id: 4, chave: "vencedores", ronda: "Oitavos-de-Final", p1: "raquel_b", p2: "artur_m", s1: 0, s2: 2, estado: "Registado" },
+        { id: 5, chave: "vencedores", ronda: "Oitavos-de-Final", p1: "jose_l", p2: "susana_r", s1: 0, s2: 2, estado: "Registado" },
+        { id: 6, chave: "vencedores", ronda: "Oitavos-de-Final", p1: "rui_r", p2: "vinicius_z", s1: 0, s2: 2, estado: "Registado" },
+        { id: 7, chave: "vencedores", ronda: "Oitavos-de-Final", p1: "joao_r", p2: "tiago_m", s1: 0, s2: 2, estado: "Registado" },
+        { id: 8, chave: "vencedores", ronda: "Oitavos-de-Final", p1: "tiago_mal", p2: "roberto", s1: 0, s2: 2, estado: "Registado" },
+
+        { id: 13, chave: "vencedores", ronda: "Quartos-de-Final", p1: "paulo_pai", p2: "paulo_filho", s1: 2, s2: 1, estado: "Registado" },
+        { id: 14, chave: "vencedores", ronda: "Quartos-de-Final", p1: "francisco_a", p2: "artur_m", s1: 1, s2: 2, estado: "Registado" },
+        { id: 15, chave: "vencedores", ronda: "Quartos-de-Final", p1: "susana_r", p2: "vinicius_z", s1: 0, s2: 2, estado: "Registado" },
+        { id: 16, chave: "vencedores", ronda: "Quartos-de-Final", p1: "tiago_m", p2: "roberto", s1: 2, s2: 1, estado: "Registado" },
+
+        { id: 23, chave: "vencedores", ronda: "Meias-Finais", p1: "paulo_pai", p2: "artur_m", s1: 0, s2: 2, estado: "Registado" },
+        { id: 24, chave: "vencedores", ronda: "Meias-Finais", p1: "vinicius_z", p2: "tiago_m", s1: 2, s2: 0, estado: "Registado" },
+
+        { id: 28, chave: "vencedores", ronda: "Final Vencedores", p1: "artur_m", p2: "vinicius_z", s1: "", s2: "", estado: "Por jogar · Bo3" },
+
+        { id: 9, chave: "repescagem", ronda: "Repescagem R1", p1: "tiago_b", p2: "lecio_b", s1: 0, s2: 2, estado: "Registado" },
+        { id: 10, chave: "repescagem", ronda: "Repescagem R1", p1: "manuel_s", p2: "raquel_b", s1: 2, s2: 0, estado: "Registado" },
+        { id: 11, chave: "repescagem", ronda: "Repescagem R1", p1: "jose_l", p2: "rui_r", s1: 0, s2: 2, estado: "Registado" },
+        { id: 12, chave: "repescagem", ronda: "Repescagem R1", p1: "joao_r", p2: "tiago_mal", s1: 0, s2: 2, estado: "Registado" },
+
+        { id: 17, chave: "repescagem", ronda: "Repescagem R2", p1: "lecio_b", p2: "roberto", s1: 0, s2: 2, estado: "Registado" },
+        { id: 18, chave: "repescagem", ronda: "Repescagem R2", p1: "manuel_s", p2: "susana_r", s1: 2, s2: 0, estado: "Registado" },
+        { id: 19, chave: "repescagem", ronda: "Repescagem R2", p1: "rui_r", p2: "francisco_a", s1: "", s2: "", estado: "Na máquina · Por jogar · Bo3" },
+        { id: 20, chave: "repescagem", ronda: "Repescagem R2", p1: "tiago_mal", p2: "paulo_filho", s1: 1, s2: 2, estado: "Registado" },
+
+        { id: 21, chave: "repescagem", ronda: "Repescagem R3", p1: "roberto", p2: "manuel_s", s1: 2, s2: 0, estado: "Registado" },
+        { id: 22, chave: "repescagem", ronda: "Repescagem R3", p1: "paulo_filho", p2: null, s1: "", s2: "", estado: "Aguarda" }
+      ];
+
+      var armazenamentoLocalDisponivel = true;
+      var jogosMemoria = JSON.parse(JSON.stringify(jogosIniciais));
+
+      function carregarJogosGuardados() {
+        try {
+          var raw = window.localStorage.getItem(STORAGE_KEY);
+          if (!raw) return JSON.parse(JSON.stringify(jogosIniciais));
+          var parsed = JSON.parse(raw);
+          return Array.isArray(parsed) && parsed.length ? parsed : JSON.parse(JSON.stringify(jogosIniciais));
+        } catch (e) {
+          armazenamentoLocalDisponivel = false;
+          return JSON.parse(JSON.stringify(jogosMemoria));
+        }
+      }
+
+      function guardarJogosLocal(lista) {
+        jogosMemoria = JSON.parse(JSON.stringify(lista));
+        try {
+          window.localStorage.setItem(STORAGE_KEY, JSON.stringify(lista));
+          armazenamentoLocalDisponivel = true;
+          return true;
+        } catch (e) {
+          armazenamentoLocalDisponivel = false;
+          return false;
+        }
+      }
+
+      var jogos = carregarJogosGuardados();
+      var adminAtual = null;
+
+      function eAdminValido(user) {
+        return Boolean(user && user.uid && String(user.uid).trim() === ADMIN_UID);
+      }
+
+      function ver(nome) {
+        var alvo = nome === "admin" ? "admin" : nome === "clube" ? "clube" : "geral";
+        var paineis = document.querySelectorAll(".painel");
+        var tabs = document.querySelectorAll(".tab");
+        for (var i = 0; i < paineis.length; i++) {
+          paineis[i].classList.remove("ativo");
+        }
+        for (var j = 0; j < tabs.length; j++) {
+          tabs[j].classList.remove("ativa");
+        }
+        var painelEl = document.getElementById("painel-" + alvo);
+        var tabEl = document.getElementById("tab-" + alvo);
+        if (painelEl) painelEl.classList.add("ativo");
+        if (tabEl) tabEl.classList.add("ativa");
+        if (alvo === "clube") {
+          desenharClubeDerrotados();
+        }
+      }
+
+      function linhaJogador(id, pts) {
+        var j = id ? jogadores[id] : null;
+        var nome = j ? j.nome : "A definir";
+        var alc = j && j.alcunha ? ' <span class="alcunha">"' + j.alcunha + '"</span>' : "";
+        var valorPts = pts === "" || pts === null || pts === undefined ? "" : pts;
+        return '<div class="linha"><span>' + nome + alc + '</span><span class="pts">' + valorPts + '</span></div>';
+      }
+
+      function desenharChave(targetId, chave, rondas) {
+        var alvo = document.getElementById(targetId);
+        if (!alvo) return;
+        var html = "";
+        for (var r = 0; r < rondas.length; r++) {
+          var ronda = rondas[r];
+          html += '<div class="ronda"><h2>' + ronda + '</h2>';
+          for (var i = 0; i < jogos.length; i++) {
+            var g = jogos[i];
+            if (g.chave === chave && g.ronda === ronda) {
+              html += '<div class="jogo"><div class="jogo-topo"><span>#' + g.id + '</span><span>' + g.estado + '</span></div>' +
+                linhaJogador(g.p1, g.s1) + linhaJogador(g.p2, g.s2) + '</div>';
+            }
+          }
+          html += '</div>';
+        }
+        alvo.innerHTML = html;
+      }
+
+      function calcularDerrotados(listaJogos) {
+        var derrotasPorJogador = {};
+        Object.keys(jogadores).forEach(function (id) {
+          derrotasPorJogador[id] = [];
+        });
+
+        for (var i = 0; i < listaJogos.length; i++) {
+          var g = listaJogos[i];
+          if (g.s1 === "" || g.s2 === "" || g.s1 === null || g.s2 === null) continue;
+          var n1 = Number(g.s1);
+          var n2 = Number(g.s2);
+          if (isNaN(n1) || isNaN(n2) || n1 === n2) continue;
+
+          var perdedorId = n1 < n2 ? g.p1 : g.p2;
+          if (perdedorId && derrotasPorJogador[perdedorId]) {
+            derrotasPorJogador[perdedorId].push("Jogo #" + g.id + " (" + g.ronda + ")");
+          }
+        }
+
+        return Object.keys(derrotasPorJogador)
+          .filter(function (id) { return derrotasPorJogador[id].length >= 2; })
+          .map(function (id) {
+            return {
+              id: id,
+              nome: jogadores[id].nome,
+              alcunha: jogadores[id].alcunha,
+              derrotas: derrotasPorJogador[id]
+            };
+          });
+      }
+
+      function desenharClubeDerrotados() {
+        var alvo = document.getElementById("lista-derrotados");
+        var meta = document.getElementById("clube-tempo-real");
+        if (!alvo) return;
+
+        var eliminados = calcularDerrotados(jogos);
+        var hora = new Date().toLocaleTimeString("pt-PT", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+        var origemTexto = armazenamentoLocalDisponivel
+          ? "Guardado localmente neste dispositivo"
+          : "Guardado na memória desta sessão (armazenamento local indisponível)";
+
+        if (meta) {
+          meta.textContent = "Tempo real ativo · " + eliminados.length + " jogador(es) com 2 derrotas · " + origemTexto + " · Atualizado às " + hora;
+        }
+
+        if (!eliminados.length) {
+          alvo.innerHTML = '<div class="vazio-box">Ainda nenhum jogador somou 2 derrotas registadas.</div>';
+          return;
+        }
+
+        alvo.innerHTML = eliminados
+          .map(function (item) {
+            var alc = item.alcunha ? ' <span class="alcunha">"' + item.alcunha + '"</span>' : "";
+            return (
+              '<article class="derrotado-card">' +
+                '<div class="derrotado-topo">' +
+                  '<span class="derrotado-nome">' + item.nome + alc + '</span>' +
+                  '<span class="derrotado-badge">' + item.derrotas.length + ' derrotas</span>' +
+                '</div>' +
+                '<div class="derrotado-detalhes">Derrotas em: ' + item.derrotas.join(" · ") + '</div>' +
+              '</article>'
+            );
+          })
+          .join("");
+      }
+
+      function carregarJogo() {
+        var sel = document.getElementById("sel-jogo");
+        if (!sel) return;
+        var id = Number(sel.value);
+        var g = null;
+        for (var i = 0; i < jogos.length; i++) {
+          if (jogos[i].id === id) {
+            g = jogos[i];
+            break;
+          }
+        }
+        if (!g) return;
+        document.getElementById("lbl-p1").textContent = g.p1 ? jogadores[g.p1].nome : "Jogador 1";
+        document.getElementById("lbl-p2").textContent = g.p2 ? jogadores[g.p2].nome : "Jogador 2";
+        document.getElementById("pts1").value = g.s1 === null || g.s1 === undefined ? "" : g.s1;
+        document.getElementById("pts2").value = g.s2 === null || g.s2 === undefined ? "" : g.s2;
+        document.getElementById("estado-jogo").value = g.estado || "Por jogar · Bo3";
+      }
+
+      function preencherSelect() {
+        var sel = document.getElementById("sel-jogo");
+        if (!sel) return;
+        var atual = sel.value;
+        var opts = "";
+        for (var i = 0; i < jogos.length; i++) {
+          var g = jogos[i];
+          var n1 = g.p1 ? jogadores[g.p1].nome : "A definir";
+          var n2 = g.p2 ? jogadores[g.p2].nome : "A definir";
+          var placar = (g.s1 !== "" && g.s2 !== "" && g.s1 !== null && g.s2 !== null) ? " [" + g.s1 + "-" + g.s2 + "]" : "";
+          opts += '<option value="' + g.id + '">#' + g.id + ' — ' + n1 + ' vs ' + n2 + placar + '</option>';
+        }
+        sel.innerHTML = opts;
+        if (atual && jogos.some(function (x) { return String(x.id) === String(atual); })) {
+          sel.value = atual;
+        }
+        carregarJogo();
+      }
+
+      function desenharTudo(emitirEvento) {
+        desenharChave("geral-vencedores", "vencedores", ["Oitavos-de-Final", "Quartos-de-Final", "Meias-Finais", "Final Vencedores"]);
+        desenharChave("geral-repescagem", "repescagem", ["Repescagem R1", "Repescagem R2", "Repescagem R3"]);
+        desenharClubeDerrotados();
+        preencherSelect();
+
+        if (emitirEvento && typeof window.CustomEvent === "function") {
+          window.dispatchEvent(new CustomEvent("torneio:jogos-atualizados", {
+            detail: { jogos: JSON.parse(JSON.stringify(jogos)) }
+          }));
+        }
+      }
+
+      function normalizarPontuacao(valorBruto) {
+        if (valorBruto === "" || valorBruto === null || valorBruto === undefined) {
+          return { ok: true, valor: "" };
+        }
+        var num = Number(valorBruto);
+        if (isNaN(num) || Math.floor(num) !== num || num < 0 || num > 2) {
+          return { ok: false, valor: null };
+        }
+        return { ok: true, valor: num };
+      }
+
+      function guardarJogo() {
+        var msgEl = document.getElementById("msg");
+        msgEl.className = "";
+
+        if (!eAdminValido(adminAtual)) {
+          msgEl.className = "erro-txt";
+          msgEl.textContent = "Acesso negado: inicia sessão com a conta de Admin autorizada.";
+          return;
+        }
+
+        var id = Number(document.getElementById("sel-jogo").value);
+        var g = null;
+        for (var i = 0; i < jogos.length; i++) {
+          if (jogos[i].id === id) {
+            g = jogos[i];
+            break;
+          }
+        }
+        if (!g) return;
+
+        var r1 = normalizarPontuacao(document.getElementById("pts1").value);
+        var r2 = normalizarPontuacao(document.getElementById("pts2").value);
+        if (!r1.ok || !r2.ok) {
+          msgEl.className = "erro-txt";
+          msgEl.textContent = "Pontuação inválida: usa números inteiros entre 0 e 2 (ou deixa em branco).";
+          return;
+        }
+
+        g.s1 = r1.valor;
+        g.s2 = r2.valor;
+        g.estado = document.getElementById("estado-jogo").value;
+
+        var guardadoEmDisco = guardarJogosLocal(jogos);
+        desenharTudo(true);
+        document.getElementById("sel-jogo").value = String(id);
+        carregarJogo();
+        msgEl.textContent = guardadoEmDisco
+          ? "Jogo #" + g.id + " atualizado em tempo real e guardado localmente neste dispositivo."
+          : "Jogo #" + g.id + " atualizado em tempo real (armazenamento local bloqueado neste dispositivo).";
+      }
+
+      function reporTeste() {
+        var msgEl = document.getElementById("msg");
+        msgEl.className = "";
+
+        if (!eAdminValido(adminAtual)) {
+          msgEl.className = "erro-txt";
+          msgEl.textContent = "Acesso negado: inicia sessão com a conta de Admin autorizada.";
+          return;
+        }
+
+        jogos = JSON.parse(JSON.stringify(jogosIniciais));
+        guardarJogosLocal(jogos);
+        desenharTudo(true);
+        msgEl.textContent = "Estado inicial reposto e guardado localmente neste dispositivo.";
+      }
+
+      function definirAdmin(user) {
+        adminAtual = eAdminValido(user) ? user : null;
+        var boxLogin = document.getElementById("box-login");
+        var boxForm = document.getElementById("box-admin-form");
+        var userBox = document.getElementById("utilizador-ativo");
+
+        if (adminAtual) {
+          boxLogin.style.display = "none";
+          boxForm.style.display = "block";
+          userBox.textContent = "Admin autenticado: " + (adminAtual.email || "Admin") + " · UID: " + adminAtual.uid;
+        } else {
+          boxLogin.style.display = "block";
+          boxForm.style.display = "none";
+        }
+      }
+
+      window.addEventListener("storage", function (event) {
+        if (event.key === STORAGE_KEY) {
+          jogos = carregarJogosGuardados();
+          desenharTudo(false);
+        }
+      });
+
+      window.addEventListener("torneio:jogos-atualizados", function () {
+        desenharClubeDerrotados();
+      });
+
+      var botoesMenu = document.querySelectorAll("#menu-principal .tab");
+      for (var b = 0; b < botoesMenu.length; b++) {
+        botoesMenu[b].addEventListener("click", function () {
+          ver(this.getAttribute("data-painel"));
+        });
+      }
+
+      document.getElementById("sel-jogo").addEventListener("change", carregarJogo);
+      document.getElementById("btn-guardar").addEventListener("click", guardarJogo);
+      document.getElementById("btn-repor").addEventListener("click", reporTeste);
+
+      window.TorneioApp = {
+        ADMIN_UID: ADMIN_UID,
+        definirAdmin: definirAdmin,
+        eAdminValido: eAdminValido
+      };
+
+      ver("geral");
+      desenharTudo(false);
+    })();
+  </script>
+
+  <!-- MÓDULO FIREBASE AUTH (E-MAIL + PALAVRA-PASSE + UID pSG0sejyLQT9GLw97M0A9u4Ijy42) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+    // Substitui pelos dados reais do teu projeto Firebase (Configurações do Projeto > Os teus apps)
+    const firebaseConfig = {
+      apiKey: "COLE_AQUI_API_KEY",
+      authDomain: "COLE_AQUI_AUTH_DOMAIN",
+      projectId: "COLE_AQUI_PROJECT_ID",
+      storageBucket: "COLE_AQUI_STORAGE_BUCKET",
+      messagingSenderId: "COLE_AQUI_SENDER_ID",
+      appId: "COLE_AQUI_APP_ID"
+    };
+
+    const estadoFb = document.getElementById("estado-firebase");
+    const authMsg = document.getElementById("auth-msg");
+    const formLogin = document.getElementById("form-login-admin");
+    const btnLogin = document.getElementById("btn-login");
+    const btnSair = document.getElementById("btn-sair");
+
+    const firebaseConfigurado = Boolean(
+      firebaseConfig.apiKey &&
+      !firebaseConfig.apiKey.startsWith("COLE_AQUI") &&
+      firebaseConfig.authDomain &&
+      !firebaseConfig.authDomain.startsWith("COLE_AQUI")
+    );
+
+    if (!firebaseConfigurado) {
+      estadoFb.className = "estado-auth erro-txt";
+      estadoFb.textContent = "Preenche os dados reais do teu projeto em firebaseConfig no código para ativar o login.";
+    } else {
+      try {
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        estadoFb.textContent = "Firebase Auth pronto · UID autorizado: " + window.TorneioApp.ADMIN_UID;
+
+        onAuthStateChanged(auth, async function (user) {
+          if (user && window.TorneioApp.eAdminValido(user)) {
+            window.TorneioApp.definirAdmin(user);
+          } else {
+            if (user && !window.TorneioApp.eAdminValido(user)) {
+              await signOut(auth);
+              authMsg.className = "erro-txt";
+              authMsg.textContent = "Acesso negado: esta conta não tem o UID de Admin autorizado.";
+            }
+            window.TorneioApp.definirAdmin(null);
+          }
+        });
+
+        formLogin.addEventListener("submit", async function (event) {
+          event.preventDefault();
+          authMsg.className = "";
+
+          const email = document.getElementById("email-admin").value.trim();
+          const pass = document.getElementById("pass-admin").value;
+
+          if (!email || !pass) {
+            authMsg.className = "erro-txt";
+            authMsg.textContent = "Insere o e-mail e a palavra-passe.";
+            return;
+          }
+
+          btnLogin.disabled = true;
+          authMsg.textContent = "A verificar credenciais no Firebase...";
+
+          try {
+            const cred = await signInWithEmailAndPassword(auth, email, pass);
+            if (!window.TorneioApp.eAdminValido(cred.user)) {
+              await signOut(auth);
+              authMsg.className = "erro-txt";
+              authMsg.textContent = "Acesso negado: o UID desta conta (" + cred.user.uid + ") não é o UID de Admin.";
+              return;
+            }
+            document.getElementById("pass-admin").value = "";
+            authMsg.textContent = "Sessão de Admin iniciada.";
+          } catch (err) {
+            authMsg.className = "erro-txt";
+            authMsg.textContent = "Erro no login (" + (err && err.code ? err.code : "auth") + "): confirma o e-mail, a palavra-passe e o domínio autorizado no Firebase.";
+          } finally {
+            btnLogin.disabled = false;
+          }
+        });
+
+        btnSair.addEventListener("click", async function () {
+          await signOut(auth);
+          window.TorneioApp.definirAdmin(null);
+          document.getElementById("msg").textContent = "";
+          authMsg.className = "";
+          authMsg.textContent = "Sessão terminada.";
+        });
+      } catch (e) {
+        estadoFb.className = "estado-auth erro-txt";
+        estadoFb.textContent = "Erro ao iniciar o Firebase: " + (e && e.message ? e.message : "verifica firebaseConfig.");
+      }
+    }
+  </script>
+</body>
+</html>
