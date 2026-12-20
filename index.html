@@ -1,0 +1,1192 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flechas na Taberna do Roberto — Torneio de Natal 2026</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: #0b0f14;
+      color: #e6edf5;
+      line-height: 1.4;
+      -webkit-text-size-adjust: 100%;
+    }
+    header {
+      background: #111822;
+      border-bottom: 1px solid #243246;
+      padding: 12px 14px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .header-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    h1 { margin: 0; font-size: 1.02rem; }
+    .nav {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      width: 100%;
+    }
+    .tab {
+      flex: 1 1 auto;
+      min-width: 120px;
+      background: #1a2636;
+      color: #e6edf5;
+      border: 1px solid #2c3e56;
+      padding: 9px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.84rem;
+      min-height: 40px;
+    }
+    .tab.ativa {
+      background: #f59e0b;
+      color: #0b0f14;
+      border-color: #f59e0b;
+    }
+    main { max-width: 1360px; margin: 0 auto; padding: 14px; }
+    .painel { display: none; }
+    .painel.ativo { display: block; }
+    .chave-bloco { margin-bottom: 24px; }
+    .chave-titulo {
+      margin: 0 0 12px;
+      font-size: 1rem;
+      color: #e6edf5;
+      border-left: 4px solid #f59e0b;
+      padding-left: 10px;
+    }
+    .clube-meta { margin: -6px 0 14px; font-size: 0.82rem; color: #93a4b8; }
+    .rondas { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    .ronda {
+      background: #111822;
+      border: 1px solid #243246;
+      border-radius: 8px;
+      padding: 12px;
+    }
+    .ronda h2 {
+      margin: 0 0 10px;
+      font-size: 0.85rem;
+      color: #f59e0b;
+      text-transform: uppercase;
+    }
+    .jogo {
+      background: #16202e;
+      border: 1px solid #243246;
+      border-radius: 6px;
+      padding: 9px 10px;
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+    }
+    .jogo:last-child { margin-bottom: 0; }
+    .jogo-topo {
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 0.75rem;
+      color: #93a4b8;
+      margin-bottom: 6px;
+    }
+    .linha {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 5px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.04);
+    }
+    .linha:first-of-type { border-top: none; }
+    .vencedor-linha { color: #fef3c7; font-weight: 700; }
+    .alcunha { color: #93a4b8; font-style: italic; font-size: 0.78rem; font-weight: 400; }
+    .pts { font-weight: 700; color: #f59e0b; min-width: 18px; text-align: right; }
+    .clube-grid { display: grid; grid-template-columns: 1fr; gap: 12px; max-width: 960px; }
+    .derrotado-card {
+      background: #111822;
+      border: 1px solid #3a2329;
+      border-left: 4px solid #ef4444;
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+    .derrotado-topo {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .derrotado-nome { font-weight: 700; font-size: 0.96rem; }
+    .derrotado-badge {
+      background: rgba(239, 68, 68, 0.16);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+    .derrotado-detalhes { margin-top: 6px; font-size: 0.82rem; color: #93a4b8; }
+    .vazio-box {
+      background: #111822;
+      border: 1px solid #243246;
+      border-radius: 8px;
+      padding: 16px;
+      color: #93a4b8;
+      max-width: 520px;
+    }
+    .emparceiramentos-barra {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      background: #111822;
+      border: 1px solid #243246;
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 14px;
+      max-width: 680px;
+    }
+    .emparceiramentos-barra label { margin: 0; font-size: 0.85rem; color: #e6edf5; font-weight: 600; }
+    .emparceiramentos-barra select { flex: 1 1 220px; max-width: 320px; font-size: 0.92rem; padding: 8px 10px; }
+    .quadro-wrap {
+      background: #111822;
+      border: 1px solid #243246;
+      border-radius: 8px;
+      padding: 14px;
+      overflow-x: auto;
+    }
+    .quadro-topo {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .quadro-subtitulo { margin: 0; font-size: 0.95rem; color: #f59e0b; font-weight: 700; }
+    .quadro-legenda { font-size: 0.8rem; color: #93a4b8; }
+    .quadro-tabela { width: 100%; border-collapse: collapse; min-width: 640px; font-size: 0.86rem; }
+    .quadro-tabela th,
+    .quadro-tabela td {
+      border: 1px solid #243246;
+      padding: 9px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    .quadro-tabela th {
+      background: #16202e;
+      color: #f59e0b;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .quadro-tabela tbody tr:nth-child(even) { background: rgba(22, 32, 46, 0.55); }
+    .quadro-tabela tfoot.quadro-rodape td { background: #16202e; color: #cbd5e1; font-size: 0.82rem; }
+    .quadro-tabela tbody tr.jogador-destaque {
+      background: rgba(245, 158, 11, 0.14);
+      border-left: 3px solid #f59e0b;
+    }
+    .pos-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      background: #16202e;
+      color: #e6edf5;
+      border: 1px solid #2c3e56;
+    }
+    .pos-1 { background: rgba(245, 158, 11, 0.22); color: #fcd34d; border-color: #f59e0b; }
+    .pos-2 { background: rgba(148, 163, 184, 0.2); color: #e2e8f0; border-color: #94a3b8; }
+    .pos-3 { background: rgba(180, 83, 9, 0.24); color: #fdba74; border-color: #d97706; }
+    .tag-jogado,
+    .tag-por-jogar,
+    .tag-aguarda {
+      display: inline-block;
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .tag-jogado {
+      background: rgba(34, 197, 94, 0.16);
+      color: #86efac;
+      border: 1px solid rgba(34, 197, 94, 0.35);
+    }
+    .tag-por-jogar {
+      background: rgba(245, 158, 11, 0.16);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.4);
+    }
+    .tag-aguarda {
+      background: rgba(148, 163, 184, 0.14);
+      color: #cbd5e1;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+    }
+    .lista-confrontos { font-size: 0.82rem; color: #e6edf5; }
+    .lista-confrontos div { margin-bottom: 3px; }
+    .lista-confrontos div:last-child { margin-bottom: 0; }
+    .admin-box {
+      background: #111822;
+      border: 1px solid #243246;
+      border-radius: 8px;
+      padding: 16px;
+      max-width: 580px;
+      margin-bottom: 14px;
+    }
+    .estado-auth {
+      background: #16202e;
+      border: 1px solid #2c3e56;
+      border-radius: 6px;
+      padding: 8px 10px;
+      font-size: 0.82rem;
+      color: #93a4b8;
+      margin-bottom: 10px;
+      word-break: break-word;
+    }
+    .bloco-rapido {
+      background: #16202e;
+      border: 1px solid #243246;
+      border-radius: 8px;
+      padding: 12px;
+      margin-top: 12px;
+    }
+    .bloco-rapido-titulo {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #f59e0b;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+    }
+    .escolha-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .jogadores-grid { display: grid; grid-template-columns: 1fr; gap: 8px; margin-top: 8px; }
+    .btn-escolha {
+      background: #111822;
+      color: #e6edf5;
+      border: 1px solid #2c3e56;
+      padding: 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.86rem;
+      min-height: 42px;
+      text-align: center;
+    }
+    .btn-escolha.ativo {
+      background: #f59e0b;
+      color: #0b0f14;
+      border-color: #f59e0b;
+      font-weight: 700;
+    }
+    .resumo-placar {
+      margin-top: 10px;
+      font-size: 0.86rem;
+      color: #e6edf5;
+      background: #111822;
+      border: 1px solid #243246;
+      border-radius: 6px;
+      padding: 8px 10px;
+    }
+    label { display: block; margin-top: 10px; margin-bottom: 4px; font-size: 0.85rem; color: #93a4b8; }
+    select, input {
+      width: 100%;
+      padding: 10px;
+      border-radius: 6px;
+      border: 1px solid #2c3e56;
+      background: #16202e;
+      color: #e6edf5;
+      font-size: 16px;
+    }
+    .acoes { margin-top: 14px; display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn {
+      background: #f59e0b;
+      color: #0b0f14;
+      border: none;
+      padding: 10px 14px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 700;
+      min-height: 42px;
+    }
+    .btn:disabled, .btn-sec:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-sec {
+      background: #223146;
+      color: #e6edf5;
+      border: 1px solid #354b69;
+      padding: 10px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      min-height: 42px;
+    }
+    #msg, #auth-msg { margin-top: 12px; color: #86efac; font-size: 0.88rem; min-height: 20px; }
+    .erro-txt { color: #fca5a5 !important; }
+    @media (min-width: 680px) {
+      .nav { width: auto; }
+      .tab { flex: 0 0 auto; min-width: auto; }
+      main { padding: 18px; }
+      .rondas { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+      .clube-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .jogadores-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <h1>Flechas na Taberna do Roberto</h1>
+      <nav class="nav" id="menu-principal">
+        <button type="button" id="tab-geral" class="tab" data-painel="geral">Chave Geral</button>
+        <button type="button" id="tab-classificacao" class="tab ativa" data-painel="classificacao">Classificação</button>
+        <button type="button" id="tab-emparceiramentos" class="tab" data-painel="emparceiramentos">Emparceiramentos</button>
+        <button type="button" id="tab-clube" class="tab" data-painel="clube">Clube dos Derrotados</button>
+        <button type="button" id="tab-admin" class="tab" data-painel="admin">Painel de Admin</button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="painel-geral" class="painel">
+      <div class="chave-bloco">
+        <h2 class="chave-titulo">Chave de Vencedores &amp; Grande Final</h2>
+        <div id="geral-vencedores" class="rondas"></div>
+      </div>
+      <div class="chave-bloco">
+        <h2 class="chave-titulo">Chave de Repescagem (1 derrota · Eliminação à 2ª derrota)</h2>
+        <div id="geral-repescagem" class="rondas"></div>
+      </div>
+    </section>
+
+    <section id="painel-classificacao" class="painel ativa">
+      <div class="chave-bloco">
+        <h2 class="chave-titulo">Classificação Geral</h2>
+        <div class="clube-meta">Critérios: <strong>Vitórias</strong> (2-0, 2-1), <strong>menos derrotas</strong> (0-2, 1-2) e <strong>Parciais</strong> (sets ganhos-perdidos e diferença).</div>
+        <div id="quadro-classificacao" class="quadro-wrap"></div>
+      </div>
+    </section>
+
+    <section id="painel-emparceiramentos" class="painel">
+      <div class="chave-bloco">
+        <h2 class="chave-titulo">Quadro de Emparceiramentos</h2>
+        <div class="emparceiramentos-barra">
+          <label for="filtro-jogador-emp">Filtrar por jogador:</label>
+          <select id="filtro-jogador-emp">
+            <option value="todos">Todos os jogadores</option>
+          </select>
+          <button type="button" id="btn-limpar-filtro-emp" class="btn-sec">Ver todos</button>
+        </div>
+        <div id="quadro-emparceiramentos" class="quadro-wrap"></div>
+      </div>
+    </section>
+
+    <section id="painel-clube" class="painel">
+      <div class="chave-bloco">
+        <h2 class="chave-titulo">Clube dos Derrotados (2 derrotas)</h2>
+        <div id="clube-tempo-real" class="clube-meta">A aguardar sincronização com Firebase Realtime Database...</div>
+        <div id="lista-derrotados" class="clube-grid"></div>
+      </div>
+    </section>
+
+    <section id="painel-admin" class="painel">
+      <div id="box-login" class="admin-box">
+        <h2 style="margin-top:0; font-size:1rem;">Login de Administrador (Firebase Auth)</h2>
+        <div id="estado-login" class="estado-auth">A ligar ao Firebase Auth + Realtime Database...</div>
+        <form id="form-login-admin">
+          <label for="email-admin">User Name</label>
+          <input id="email-admin" type="email" autocomplete="username" required placeholder="admin@taberna.pt" />
+          <label for="pass-admin">Pass Word</label>
+          <input id="pass-admin" type="password" autocomplete="current-password" required placeholder="Pass Word" />
+          <div class="acoes">
+            <button type="submit" id="btn-login" class="btn">Entrar como Admin</button>
+          </div>
+        </form>
+        <div id="auth-msg"></div>
+      </div>
+
+      <div id="box-admin-form" class="admin-box" style="display:none;">
+        <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap; margin-bottom:8px;">
+          <h2 style="margin:0; font-size:1rem;">Alterar Resultados na Chave</h2>
+          <button type="button" id="btn-sair" class="btn-sec">Terminar sessão</button>
+        </div>
+        <div id="utilizador-ativo" class="estado-auth"></div>
+
+        <label for="sel-jogo">Selecionar jogo da chave (registado ou por jogar)</label>
+        <select id="sel-jogo"></select>
+
+        <div class="jogadores-grid">
+          <div>
+            <label for="sel-p1">Jogador 1</label>
+            <select id="sel-p1"></select>
+          </div>
+          <div>
+            <label for="sel-p2">Jogador 2</label>
+            <select id="sel-p2"></select>
+          </div>
+        </div>
+
+        <div class="bloco-rapido">
+          <div class="bloco-rapido-titulo">1. Escolher vencedor</div>
+          <div class="escolha-grid">
+            <button type="button" id="btn-vencedor-1" class="btn-escolha" data-vencedor="1">Jogador 1</button>
+            <button type="button" id="btn-vencedor-2" class="btn-escolha" data-vencedor="2">Jogador 2</button>
+          </div>
+
+          <div class="bloco-rapido-titulo" style="margin-top:12px;">2. Resultado Bo3</div>
+          <div class="escolha-grid">
+            <button type="button" id="btn-placar-20" class="btn-escolha" data-placar="2-0">2 - 0</button>
+            <button type="button" id="btn-placar-21" class="btn-escolha" data-placar="2-1">2 - 1</button>
+          </div>
+
+          <div id="resumo-placar" class="resumo-placar">Seleciona o vencedor e o resultado (2-0 ou 2-1).</div>
+        </div>
+
+        <div class="acoes">
+          <button type="button" id="btn-guardar" class="btn">Gravar e atualizar</button>
+          <button type="button" id="btn-limpar-resultado" class="btn-sec">Limpar resultado</button>
+          <button type="button" id="btn-repor" class="btn-sec">Repor estado inicial</button>
+          <button type="button" id="btn-exportar-json" class="btn-sec">Exportar JSON</button>
+          <button type="button" id="btn-importar-json" class="btn-sec">Importar JSON</button>
+        </div>
+        <textarea id="area-json-teste" rows="4" style="width:100%;margin-top:10px;display:none;background:#16202e;color:#e6edf5;border:1px solid #2c3e56;border-radius:6px;padding:8px;font-size:12px;" placeholder="Cola aqui o JSON para importar ou copia o JSON exportado..."></textarea>
+        <div id="msg"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      var STORAGE_KEY = "flechas_taberna_roberto_natal_2026_jogos_v6";
+      var ADMIN_UID = "pSG0sejyLQT9GLw97M0A9u4Ijy42";
+      var RTDB_PATH = "torneios/natal_2026/jogos";
+
+      var jogadores = {
+        tiago_b: { nome: "Tiago Bragança", alcunha: "Tripla Um" },
+        paulo_pai: { nome: 'Paulo Proença "Pai"', alcunha: "Dupla Zero" },
+        lecio_b: { nome: "Lécio Bragança", alcunha: "O Calmo" },
+        paulo_filho: { nome: 'Paulo Proença "Filho"', alcunha: "Setas de Fogo" },
+        francisco_a: { nome: "Francisco Arraiolos", alcunha: "Chico das Palmeiras" },
+        manuel_s: { nome: "Manuel Serralha", alcunha: "Bebe dos Outros" },
+        raquel_b: { nome: "Raquel Bragança", alcunha: "Rainha do Alvo" },
+        artur_m: { nome: "Artur Maçarico", alcunha: "Flecha Dourada" },
+        jose_l: { nome: "José Lopes (Zé Ave)", alcunha: "Armando Insónias" },
+        susana_r: { nome: "Susana Rosado", alcunha: "A Precisa" },
+        rui_r: { nome: "Rui Rosado", alcunha: "O Relâmpago" },
+        vinicius_z: { nome: "Vinicius Zuca", alcunha: "O Olho de Bull" },
+        joao_r: { nome: "João Rosado", alcunha: "O Fininho" },
+        tiago_m: { nome: "Tiago Mendes", alcunha: "O Canhoto" },
+        tiago_mal: { nome: "Tiago Malaquias", alcunha: "O Tubarão" },
+        roberto: { nome: "Roberto (Dono da Taberna)", alcunha: "Mão de Ferro" }
+      };
+
+      var jogosIniciais = [
+        { id: 1, chave: "vencedores", ronda: "Oitavos-de-Final", p1: "tiago_b", p2: "paulo_pai", s1: 0, s2: 2, estado: "Registado" },
+        { id: 2, chave: "vencedores", ronda: "Oitavos-de-Final", p1: "lecio_b", p2: "paulo_filho", s1: 0, s2: 2, estado: "Registado" },
+        { id: 3, chave: "vencedores", ronda: "Oitavos-de-Final", p1: "francisco_a", p2: "manuel_s", s1: 2, s2: 1, estado: "Registado" },
+        { id: 4, chave: "vencedores", ronda: "Oitavos-de-Final", p1: "raquel_b", p2: "artur_m", s1: 0, s2: 2, estado: "Registado" },
+        { id: 5, chave: "vencedores", ronda: "Oitavos-de-Final", p1: "jose_l", p2: "susana_r", s1: 0, s2: 2, estado: "Registado" },
+        { id: 6, chave: "vencedores", ronda: "Oitavos-de-Final", p1: "rui_r", p2: "vinicius_z", s1: 0, s2: 2, estado: "Registado" },
+        { id: 7, chave: "vencedores", ronda: "Oitavos-de-Final", p1: "joao_r", p2: "tiago_m", s1: 0, s2: 2, estado: "Registado" },
+        { id: 8, chave: "vencedores", ronda: "Oitavos-de-Final", p1: "tiago_mal", p2: "roberto", s1: 0, s2: 2, estado: "Registado" },
+        { id: 13, chave: "vencedores", ronda: "Quartos-de-Final", p1: "paulo_pai", p2: "paulo_filho", s1: 2, s2: 1, estado: "Registado" },
+        { id: 14, chave: "vencedores", ronda: "Quartos-de-Final", p1: "francisco_a", p2: "artur_m", s1: 1, s2: 2, estado: "Registado" },
+        { id: 15, chave: "vencedores", ronda: "Quartos-de-Final", p1: "susana_r", p2: "vinicius_z", s1: 0, s2: 2, estado: "Registado" },
+        { id: 16, chave: "vencedores", ronda: "Quartos-de-Final", p1: "tiago_m", p2: "roberto", s1: 2, s2: 1, estado: "Registado" },
+        { id: 23, chave: "vencedores", ronda: "Meias-Finais", p1: "paulo_pai", p2: "artur_m", s1: 0, s2: 2, estado: "Registado" },
+        { id: 24, chave: "vencedores", ronda: "Meias-Finais", p1: "vinicius_z", p2: "tiago_m", s1: 2, s2: 0, estado: "Registado" },
+        { id: 28, chave: "vencedores", ronda: "Final Vencedores", p1: "artur_m", p2: "vinicius_z", s1: "", s2: "", estado: "Por jogar · Bo3" },
+        { id: 29, chave: "vencedores", ronda: "Grande Final", p1: null, p2: null, s1: "", s2: "", estado: "Aguarda Finalistas" },
+
+        { id: 9, chave: "repescagem", ronda: "Repescagem R1", p1: "tiago_b", p2: "lecio_b", s1: 0, s2: 2, estado: "Registado" },
+        { id: 10, chave: "repescagem", ronda: "Repescagem R1", p1: "manuel_s", p2: "raquel_b", s1: 2, s2: 0, estado: "Registado" },
+        { id: 11, chave: "repescagem", ronda: "Repescagem R1", p1: "jose_l", p2: "rui_r", s1: 0, s2: 2, estado: "Registado" },
+        { id: 12, chave: "repescagem", ronda: "Repescagem R1", p1: "joao_r", p2: "tiago_mal", s1: 0, s2: 2, estado: "Registado" },
+        { id: 17, chave: "repescagem", ronda: "Repescagem R2", p1: "lecio_b", p2: "roberto", s1: 0, s2: 2, estado: "Registado" },
+        { id: 18, chave: "repescagem", ronda: "Repescagem R2", p1: "manuel_s", p2: "susana_r", s1: 2, s2: 0, estado: "Registado" },
+        { id: 19, chave: "repescagem", ronda: "Repescagem R2", p1: "rui_r", p2: "francisco_a", s1: 2, s2: 0, estado: "Registado" },
+        { id: 20, chave: "repescagem", ronda: "Repescagem R2", p1: "tiago_mal", p2: "paulo_filho", s1: 1, s2: 2, estado: "Registado" },
+        { id: 21, chave: "repescagem", ronda: "Repescagem R3", p1: "roberto", p2: "manuel_s", s1: 2, s2: 0, estado: "Registado" },
+        { id: 22, chave: "repescagem", ronda: "Repescagem R3", p1: "paulo_filho", p2: "rui_r", s1: 2, s2: 0, estado: "Registado" },
+        { id: 25, chave: "repescagem", ronda: "Repescagem R4", p1: "paulo_pai", p2: "paulo_filho", s1: 2, s2: 0, estado: "Registado" },
+        { id: 26, chave: "repescagem", ronda: "Repescagem R4", p1: "tiago_m", p2: "roberto", s1: "", s2: "", estado: "Por jogar · Bo3 (1 derrota)" },
+        { id: 27, chave: "repescagem", ronda: "Final Repescagem", p1: "paulo_pai", p2: null, s1: "", s2: "", estado: "Aguarda Vencedor #26" }
+      ];
+
+      var firebaseConfig = {
+        apiKey: "AIzaSyD6_wm3W6sYFmXy32dpA8k4CUFz_MDAksc",
+        authDomain: "torneio-flechas-taberna.firebaseapp.com",
+        databaseURL: "https://torneio-flechas-taberna-default-rtdb.europe-west1.firebasedatabase.app",
+        projectId: "torneio-flechas-taberna",
+        storageBucket: "torneio-flechas-taberna.firebasestorage.app",
+        messagingSenderId: "373726209767",
+        appId: "1:373726209767:web:188fa3a536bcb5c65de442",
+        measurementId: "G-9JZSB3GPHN"
+      };
+
+      function clonar(v) { return JSON.parse(JSON.stringify(v)); }
+
+      function normalizarListaJogos(val) {
+        var bruto = Array.isArray(val)
+          ? val
+          : Object.keys(val || {}).map(function (k) { return val[k]; });
+        return bruto.filter(function (g) {
+          return g && typeof g === "object" && g.id != null;
+        });
+      }
+
+      function temPontuacaoValida(g) {
+        if (!g || g.s1 === "" || g.s2 === "" || g.s1 === null || g.s2 === null) return false;
+        var n1 = Number(g.s1), n2 = Number(g.s2);
+        return !isNaN(n1) && !isNaN(n2) && n1 !== n2;
+      }
+
+      function vencedorDoJogo(g) {
+        if (!temPontuacaoValida(g)) return null;
+        return Number(g.s1) > Number(g.s2) ? g.p1 : g.p2;
+      }
+
+      function obterJogoPorId(lista, id) {
+        return lista.find(function (g) { return Number(g.id) === Number(id); }) || null;
+      }
+
+      function sincronizarProgressaoChave(lista) {
+        var j19 = obterJogoPorId(lista, 19), j22 = obterJogoPorId(lista, 22);
+        var j25 = obterJogoPorId(lista, 25), j26 = obterJogoPorId(lista, 26);
+        var j27 = obterJogoPorId(lista, 27), j28 = obterJogoPorId(lista, 28), j29 = obterJogoPorId(lista, 29);
+
+        if (j19 && j22) {
+          var v19 = vencedorDoJogo(j19);
+          j22.p2 = v19 || null;
+          if (!temPontuacaoValida(j22)) j22.estado = v19 ? "Por jogar · Bo3" : "Aguarda Vencedor #19";
+        }
+        if (j22 && j25) {
+          var v22 = vencedorDoJogo(j22);
+          j25.p2 = v22 || null;
+          if (!temPontuacaoValida(j25)) j25.estado = v22 ? "Por jogar · Bo3" : "Aguarda Vencedor #22";
+        }
+        if (j25 && j26 && j27) {
+          var v25 = vencedorDoJogo(j25), v26 = vencedorDoJogo(j26);
+          j27.p1 = v25 || null; j27.p2 = v26 || null;
+          if (!temPontuacaoValida(j27)) j27.estado = v25 && v26 ? "Por jogar · Bo3" : "Aguarda R4 (#25 e #26)";
+        }
+        if (j27 && j28 && j29) {
+          var v28 = vencedorDoJogo(j28), v27 = vencedorDoJogo(j27);
+          j29.p1 = v28 || null; j29.p2 = v27 || null;
+          if (!temPontuacaoValida(j29)) j29.estado = v28 && v27 ? "Por jogar · Grande Final" : "Aguarda Finalistas";
+        }
+        return lista;
+      }
+
+      function horaAtual() {
+        return new Date().toLocaleTimeString("pt-PT", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      }
+
+      var ultimaHora = horaAtual();
+
+      function carregarJogos() {
+        try {
+          var raw = window.localStorage.getItem(STORAGE_KEY);
+          if (!raw) return sincronizarProgressaoChave(clonar(jogosIniciais));
+          var parsed = JSON.parse(raw);
+          var limpos = normalizarListaJogos(parsed);
+          return limpos.length ? sincronizarProgressaoChave(limpos) : sincronizarProgressaoChave(clonar(jogosIniciais));
+        } catch (e) {
+          return sincronizarProgressaoChave(clonar(jogosIniciais));
+        }
+      }
+
+      var jogos = carregarJogos();
+      var vencedorSel = null;
+      var placarSel = null;
+
+      var firebaseApp = null;
+      var firebaseDb = null;
+      var firebaseAuth = null;
+      var firebasePronto = false;
+      var rtdbRef = null;
+      var rtdbCallback = null;
+      var aGuardarNoRtdb = false;
+      var adminEmail = null;
+
+      function nomeJogador(id) {
+        return id && jogadores[id] ? jogadores[id].nome : "A definir";
+      }
+
+      function rotuloJogador(id) {
+        if (!id || !jogadores[id]) return "A definir";
+        return jogadores[id].nome + ' <span class="alcunha">(' + jogadores[id].alcunha + ")</span>";
+      }
+
+      function calcularEstatisticas() {
+        var stats = {};
+        Object.keys(jogadores).forEach(function (id) {
+          stats[id] = {
+            id: id,
+            v: 0,
+            d: 0,
+            sg: 0,
+            sp: 0,
+            jogos: [],
+            derrotasDetalhes: []
+          };
+        });
+
+        jogos.forEach(function (g) {
+          if (!temPontuacaoValida(g) || !g.p1 || !g.p2) return;
+          var s1 = Number(g.s1), s2 = Number(g.s2);
+          if (stats[g.p1]) {
+            stats[g.p1].sg += s1;
+            stats[g.p1].sp += s2;
+            stats[g.p1].jogos.push(g);
+          }
+          if (stats[g.p2]) {
+            stats[g.p2].sg += s2;
+            stats[g.p2].sp += s1;
+            stats[g.p2].jogos.push(g);
+          }
+          if (s1 > s2) {
+            if (stats[g.p1]) stats[g.p1].v += 1;
+            if (stats[g.p2]) {
+              stats[g.p2].d += 1;
+              stats[g.p2].derrotasDetalhes.push("#" + g.id + " (" + g.ronda + ") vs " + nomeJogador(g.p1) + " [" + s2 + "-" + s1 + "]");
+            }
+          } else {
+            if (stats[g.p2]) stats[g.p2].v += 1;
+            if (stats[g.p1]) {
+              stats[g.p1].d += 1;
+              stats[g.p1].derrotasDetalhes.push("#" + g.id + " (" + g.ronda + ") vs " + nomeJogador(g.p2) + " [" + s1 + "-" + s2 + "]");
+            }
+          }
+        });
+
+        return stats;
+      }
+
+      function desenharChave(containerId, chave, rondasOrdem) {
+        var el = document.getElementById(containerId);
+        if (!el) return;
+        var html = "";
+        rondasOrdem.forEach(function (ronda) {
+          var lista = jogos.filter(function (g) { return g.chave === chave && g.ronda === ronda; });
+          if (!lista.length) return;
+          html += '<div class="ronda"><h2>' + ronda + "</h2>";
+          lista.forEach(function (g) {
+            var valido = temPontuacaoValida(g);
+            var v = vencedorDoJogo(g);
+            var c1 = valido && v === g.p1 ? "linha vencedor-linha" : "linha";
+            var c2 = valido && v === g.p2 ? "linha vencedor-linha" : "linha";
+            html += '<div class="jogo">';
+            html += '<div class="jogo-topo"><span>Jogo #' + g.id + "</span><span>" + (g.estado || "") + "</span></div>";
+            html += '<div class="' + c1 + '"><span>' + rotuloJogador(g.p1) + '</span><span class="pts">' + (g.s1 === "" ? "-" : g.s1) + "</span></div>";
+            html += '<div class="' + c2 + '"><span>' + rotuloJogador(g.p2) + '</span><span class="pts">' + (g.s2 === "" ? "-" : g.s2) + "</span></div>";
+            html += "</div>";
+          });
+          html += "</div>";
+        });
+        el.innerHTML = html;
+      }
+
+      function desenharClassificacaoForcaAdversarios() {
+        var wrap = document.getElementById("quadro-classificacao");
+        if (!wrap) return;
+        var stats = calcularEstatisticas();
+        var lista = Object.keys(stats).map(function (id) {
+          var s = stats[id];
+          return {
+            id: id,
+            nome: nomeJogador(id),
+            v: s.v,
+            d: s.d,
+            sg: s.sg,
+            sp: s.sp,
+            diff: s.sg - s.sp
+          };
+        });
+
+        lista.sort(function (a, b) {
+          if (b.v !== a.v) return b.v - a.v;
+          if (a.d !== b.d) return a.d - b.d;
+          if (b.diff !== a.diff) return b.diff - a.diff;
+          return b.sg - a.sg;
+        });
+
+        var html = '<table class="quadro-tabela"><thead><tr><th>Pos</th><th>Jogador</th><th>V</th><th>D</th><th>Sets</th><th>Dif</th></tr></thead><tbody>';
+        lista.forEach(function (j, idx) {
+          var pos = idx + 1;
+          var badgeClass = pos === 1 ? "pos-badge pos-1" : pos === 2 ? "pos-badge pos-2" : pos === 3 ? "pos-badge pos-3" : "pos-badge";
+          html += '<tr><td><span class="' + badgeClass + '">' + pos + "</span></td><td>" + rotuloJogador(j.id) + "</td><td>" + j.v + "</td><td>" + j.d + "</td><td>" + j.sg + "-" + j.sp + "</td><td>" + (j.diff > 0 ? "+" + j.diff : j.diff) + "</td></tr>";
+        });
+        html += '</tbody><tfoot class="quadro-rodape"><tr><td colspan="6">Sincronizado em ' + ultimaHora + "</td></tr></tfoot></table>";
+        wrap.innerHTML = html;
+      }
+
+      function desenharQuadroEmparceiramentos() {
+        var wrap = document.getElementById("quadro-emparceiramentos");
+        var sel = document.getElementById("filtro-jogador-emp");
+        if (!wrap) return;
+        var filtro = sel ? sel.value : "todos";
+
+        var linhas = jogos.filter(function (g) {
+          if (filtro === "todos") return true;
+          return g.p1 === filtro || g.p2 === filtro;
+        });
+
+        var html = '<table class="quadro-tabela"><thead><tr><th>#</th><th>Chave / Ronda</th><th>Confronto</th><th>Resultado</th><th>Estado</th></tr></thead><tbody>';
+        linhas.forEach(function (g) {
+          var valido = temPontuacaoValida(g);
+          var tag = valido
+            ? '<span class="tag-jogado">Registado</span>'
+            : (g.p1 && g.p2 ? '<span class="tag-por-jogar">Por jogar</span>' : '<span class="tag-aguarda">A aguardar</span>');
+          var placar = valido ? (g.s1 + " - " + g.s2) : "—";
+          html += "<tr><td>#" + g.id + "</td><td>" + g.ronda + "</td><td>" + nomeJogador(g.p1) + " vs " + nomeJogador(g.p2) + "</td><td><strong>" + placar + "</strong></td><td>" + tag + "</td></tr>";
+        });
+        html += "</tbody></table>";
+        wrap.innerHTML = html;
+      }
+
+      function desenharClubeDerrotados() {
+        var el = document.getElementById("lista-derrotados");
+        if (!el) return;
+        var stats = calcularEstatisticas();
+        var eliminados = Object.keys(stats)
+          .map(function (id) { return stats[id]; })
+          .filter(function (s) { return s.d >= 2; });
+
+        if (!eliminados.length) {
+          el.innerHTML = '<div class="vazio-box">Ainda não há jogadores com 2 derrotas registadas.</div>';
+          return;
+        }
+
+        el.innerHTML = eliminados.map(function (s) {
+          return '<div class="derrotado-card">' +
+            '<div class="derrotado-topo"><span class="derrotado-nome">' + nomeJogador(s.id) + '</span><span class="derrotado-badge">' + s.d + ' derrotas</span></div>' +
+            '<div class="derrotado-detalhes">' + s.derrotasDetalhes.join(" · ") + "</div>" +
+            "</div>";
+        }).join("");
+      }
+
+      function preencherFiltroEmparceiramentos() {
+        var sel = document.getElementById("filtro-jogador-emp");
+        if (!sel) return;
+        var atual = sel.value || "todos";
+        var opts = ['<option value="todos">Todos os jogadores</option>'];
+        Object.keys(jogadores).sort(function (a, b) {
+          return jogadores[a].nome.localeCompare(jogadores[b].nome, "pt");
+        }).forEach(function (id) {
+          opts.push('<option value="' + id + '">' + jogadores[id].nome + "</option>");
+        });
+        sel.innerHTML = opts.join("");
+        sel.value = atual;
+      }
+
+      function atualizarResumoPlacar() {
+        var el = document.getElementById("resumo-placar");
+        var p1 = document.getElementById("sel-p1").value;
+        var p2 = document.getElementById("sel-p2").value;
+        var b1 = document.getElementById("btn-vencedor-1");
+        var b2 = document.getElementById("btn-vencedor-2");
+        if (b1) b1.textContent = nomeJogador(p1);
+        if (b2) b2.textContent = nomeJogador(p2);
+        document.querySelectorAll("[data-vencedor]").forEach(function (btn) {
+          btn.classList.toggle("ativo", Number(btn.getAttribute("data-vencedor")) === vencedorSel);
+        });
+        document.querySelectorAll("[data-placar]").forEach(function (btn) {
+          btn.classList.toggle("ativo", btn.getAttribute("data-placar") === placarSel);
+        });
+        if (!el) return;
+        if (!vencedorSel || !placarSel) {
+          el.textContent = "Seleciona o vencedor e o resultado (2-0 ou 2-1).";
+          return;
+        }
+        var vencNome = vencedorSel === 1 ? nomeJogador(p1) : nomeJogador(p2);
+        el.textContent = "Vencedor: " + vencNome + " · Resultado: " + placarSel;
+      }
+
+      function preencherSeletoresAdmin() {
+        var selJogo = document.getElementById("sel-jogo");
+        var selP1 = document.getElementById("sel-p1");
+        var selP2 = document.getElementById("sel-p2");
+        if (!selJogo || !selP1 || !selP2) return;
+
+        var prevJogo = selJogo.value;
+        selJogo.innerHTML = jogos.map(function (g) {
+          return '<option value="' + g.id + '">#' + g.id + " · " + g.ronda + " (" + nomeJogador(g.p1) + " vs " + nomeJogador(g.p2) + ")</option>";
+        }).join("");
+
+        var jogOpts = ['<option value="">— A definir —</option>'].concat(
+          Object.keys(jogadores).sort(function (a, b) {
+            return jogadores[a].nome.localeCompare(jogadores[b].nome, "pt");
+          }).map(function (id) {
+            return '<option value="' + id + '">' + jogadores[id].nome + "</option>";
+          })
+        );
+        selP1.innerHTML = jogOpts.join("");
+        selP2.innerHTML = jogOpts.join("");
+
+        if (prevJogo && selJogo.querySelector('option[value="' + prevJogo + '"]')) {
+          selJogo.value = prevJogo;
+        }
+        carregarJogoNoForm(Number(selJogo.value || jogos[0].id));
+      }
+
+      function carregarJogoNoForm(id) {
+        var g = obterJogoPorId(jogos, id);
+        if (!g) return;
+        document.getElementById("sel-p1").value = g.p1 || "";
+        document.getElementById("sel-p2").value = g.p2 || "";
+        if (temPontuacaoValida(g)) {
+          var s1 = Number(g.s1), s2 = Number(g.s2);
+          vencedorSel = s1 > s2 ? 1 : 2;
+          placarSel = Math.max(s1, s2) === 2 && Math.min(s1, s2) === 1 ? "2-1" : "2-0";
+        } else {
+          vencedorSel = null;
+          placarSel = null;
+        }
+        atualizarResumoPlacar();
+      }
+
+      function aplicarJogosAtualizados(lista, origem) {
+        var limpos = sincronizarProgressaoChave(normalizarListaJogos(lista));
+        if (!limpos.length) return;
+        jogos = limpos;
+        ultimaHora = horaAtual();
+        try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(jogos)); } catch (e) {}
+
+        var elTempo = document.getElementById("clube-tempo-real");
+        if (elTempo) {
+          elTempo.textContent =
+            (firebasePronto ? "Firebase Realtime DB em tempo real" : "Modo local (cache)") +
+            " · Atualizado às " + ultimaHora +
+            (origem ? " (" + origem + ")" : "");
+        }
+
+        // Mantém a Classificação como fallback sem alterar separadores ativos
+        var ativo = document.querySelector(".painel.ativo") || document.getElementById("painel-classificacao");
+        if (ativo && ativo.id === "painel-geral") {
+          desenharChave("geral-vencedores", "vencedores", ["Oitavos-de-Final", "Quartos-de-Final", "Meias-Finais", "Final Vencedores", "Grande Final"]);
+          desenharChave("geral-repescagem", "repescagem", ["Repescagem R1", "Repescagem R2", "Repescagem R3", "Repescagem R4", "Final Repescagem"]);
+        }
+        if (ativo && ativo.id === "painel-classificacao") desenharClassificacaoForcaAdversarios();
+        if (ativo && ativo.id === "painel-emparceiramentos") desenharQuadroEmparceiramentos();
+        if (ativo && ativo.id === "painel-clube") desenharClubeDerrotados();
+
+        var boxAdmin = document.getElementById("box-admin-form");
+        var selJogo = document.getElementById("sel-jogo");
+        if (adminEmail && boxAdmin && boxAdmin.style.display !== "none" && selJogo && !aGuardarNoRtdb) {
+          var jogoAtualId = selJogo.value;
+          preencherSeletoresAdmin();
+          if (jogoAtualId && selJogo.querySelector('option[value="' + jogoAtualId + '"]')) {
+            selJogo.value = jogoAtualId;
+          }
+        }
+      }
+
+      function iniciarEscutaRtdb() {
+        if (!firebaseDb) return;
+        if (rtdbRef && rtdbCallback) {
+          rtdbRef.off("value", rtdbCallback);
+        }
+        rtdbRef = firebaseDb.ref(RTDB_PATH);
+        rtdbCallback = function (snap) {
+          var val = snap.val();
+          if (!val) {
+            if (adminEmail) {
+              rtdbRef.set(sincronizarProgressaoChave(clonar(jogosIniciais))).catch(function () {});
+            }
+            return;
+          }
+          aplicarJogosAtualizados(val, "Realtime DB");
+        };
+        rtdbRef.on("value", rtdbCallback, function (err) {
+          var elLogin = document.getElementById("estado-login");
+          if (elLogin) {
+            elLogin.textContent = "Aviso Realtime DB: " + (err && err.message ? err.message : "sem permissão de leitura.");
+          }
+        });
+      }
+
+      function carregarSdkFirebase(callback) {
+        if (window.firebase && window.firebase.database && window.firebase.auth) {
+          callback(null);
+          return;
+        }
+        var scripts = [
+          "https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js",
+          "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js",
+          "https://www.gstatic.com/firebasejs/10.14.1/firebase-database-compat.js"
+        ];
+        var idx = 0;
+        function next() {
+          if (idx >= scripts.length) {
+            callback(null);
+            return;
+          }
+          var s = document.createElement("script");
+          s.src = scripts[idx++];
+          s.async = true;
+          s.onload = next;
+          s.onerror = function () { callback(new Error("Falha ao carregar SDK do Firebase.")); };
+          document.head.appendChild(s);
+        }
+        next();
+      }
+
+      function configFirebasePareceValida() {
+        return firebaseConfig &&
+          firebaseConfig.apiKey && firebaseConfig.apiKey.indexOf("COLE_") !== 0 &&
+          firebaseConfig.databaseURL && firebaseConfig.databaseURL.indexOf("COLE_") !== 0;
+      }
+
+      function inicializarFirebase() {
+        var elLogin = document.getElementById("estado-login");
+        var elTempo = document.getElementById("clube-tempo-real");
+        if (elTempo) elTempo.textContent = "A ligar ao Firebase Realtime Database...";
+        if (!configFirebasePareceValida()) {
+          if (elLogin) elLogin.textContent = "Firebase Auth por configurar: preenche firebaseConfig.";
+          return;
+        }
+        carregarSdkFirebase(function (err) {
+          if (err || !window.firebase) {
+            if (elLogin) elLogin.textContent = "Não foi possível carregar o SDK do Firebase. A usar modo local.";
+            return;
+          }
+          try {
+            firebaseApp = window.firebase.apps.length ? window.firebase.app() : window.firebase.initializeApp(firebaseConfig);
+            firebaseDb = window.firebase.database();
+            firebaseAuth = window.firebase.auth();
+            if (firebaseConfig.measurementId && typeof window.firebase.analytics === "function") {
+              try { window.firebase.analytics(); } catch (e) {}
+            }
+            firebasePronto = true;
+            if (elLogin) elLogin.textContent = "Firebase Auth + Realtime DB ligados ao projeto " + firebaseConfig.projectId + ".";
+
+            firebaseAuth.onAuthStateChanged(function (user) {
+              if (user && user.uid === ADMIN_UID) {
+                adminEmail = user.email || "admin@firebase";
+                document.getElementById("box-login").style.display = "none";
+                document.getElementById("box-admin-form").style.display = "block";
+                document.getElementById("utilizador-ativo").textContent = "Sessão Firebase Auth ativa: " + adminEmail;
+                preencherSeletoresAdmin();
+              } else {
+                adminEmail = null;
+                document.getElementById("box-admin-form").style.display = "none";
+                document.getElementById("box-login").style.display = "block";
+                if (user && elLogin) {
+                  elLogin.textContent = "Conta sem permissão de administrador.";
+                }
+              }
+            });
+            iniciarEscutaRtdb();
+          } catch (e) {
+            if (elLogin) elLogin.textContent = "Erro ao iniciar Firebase: " + e.message;
+          }
+        });
+      }
+
+      function guardarJogos(lista) {
+        var limpos = sincronizarProgressaoChave(normalizarListaJogos(lista));
+        ultimaHora = horaAtual();
+        jogos = limpos;
+        try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(limpos)); } catch (e) {}
+
+        var msg = document.getElementById("msg");
+        if (firebasePronto && firebaseDb) {
+          aGuardarNoRtdb = true;
+          firebaseDb.ref(RTDB_PATH).set(limpos).then(function () {
+            aGuardarNoRtdb = false;
+            return firebaseDb.ref("torneios/natal_2026/meta").set({
+              atualizadoPor: adminEmail || (firebaseAuth && firebaseAuth.currentUser && firebaseAuth.currentUser.email) || "admin",
+              atualizadoEm: new Date().toISOString()
+            });
+          }).then(function () {
+            if (msg) {
+              msg.textContent = "Guardado e sincronizado no Firebase às " + ultimaHora + ".";
+              msg.className = "";
+            }
+          }).catch(function (err) {
+            aGuardarNoRtdb = false;
+            if (msg) {
+              msg.textContent = "Guardado localmente, mas falhou no Realtime DB: " + (err && err.message ? err.message : "permissão negada");
+              msg.className = "erro-txt";
+            }
+          });
+        }
+        return limpos;
+      }
+
+      function ver(nome) {
+        var mapa = {
+          geral: "painel-geral",
+          classificacao: "painel-classificacao",
+          emparceiramentos: "painel-emparceiramentos",
+          clube: "painel-clube",
+          admin: "painel-admin"
+        };
+        var alvoId = mapa[nome] || "painel-classificacao";
+
+        document.querySelectorAll(".painel").forEach(function (p) {
+          p.classList.toggle("ativo", p.id === alvoId);
+        });
+        document.querySelectorAll(".tab").forEach(function (t) {
+          t.classList.toggle("ativa", t.getAttribute("data-painel") === nome);
+        });
+
+        if (alvoId === "painel-geral") {
+          desenharChave("geral-vencedores", "vencedores", ["Oitavos-de-Final", "Quartos-de-Final", "Meias-Finais", "Final Vencedores", "Grande Final"]);
+          desenharChave("geral-repescagem", "repescagem", ["Repescagem R1", "Repescagem R2", "Repescagem R3", "Repescagem R4", "Final Repescagem"]);
+        } else if (alvoId === "painel-classificacao") {
+          desenharClassificacaoForcaAdversarios();
+        } else if (alvoId === "painel-emparceiramentos") {
+          preencherFiltroEmparceiramentos();
+          desenharQuadroEmparceiramentos();
+        } else if (alvoId === "painel-clube") {
+          desenharClubeDerrotados();
+        } else if (alvoId === "painel-admin" && adminEmail) {
+          preencherSeletoresAdmin();
+        }
+      }
+
+      document.getElementById("menu-principal").addEventListener("click", function (e) {
+        var btn = e.target.closest(".tab");
+        if (!btn) return;
+        ver(btn.getAttribute("data-painel"));
+      });
+
+      document.getElementById("filtro-jogador-emp").addEventListener("change", desenharQuadroEmparceiramentos);
+      document.getElementById("btn-limpar-filtro-emp").addEventListener("click", function () {
+        document.getElementById("filtro-jogador-emp").value = "todos";
+        desenharQuadroEmparceiramentos();
+      });
+
+      document.getElementById("form-login-admin").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var authMsg = document.getElementById("auth-msg");
+        if (!firebasePronto || !firebaseAuth) {
+          authMsg.textContent = "Firebase Auth ainda não está pronto.";
+          authMsg.className = "erro-txt";
+          return;
+        }
+        var email = document.getElementById("email-admin").value.trim();
+        var pass = document.getElementById("pass-admin").value;
+        authMsg.textContent = "A autenticar...";
+        authMsg.className = "";
+        firebaseAuth.signInWithEmailAndPassword(email, pass).catch(function (err) {
+          authMsg.textContent = err && err.message ? err.message : "Falha no login.";
+          authMsg.className = "erro-txt";
+        });
+      });
+
+      document.getElementById("btn-sair").addEventListener("click", function () {
+        if (firebaseAuth) firebaseAuth.signOut();
+      });
+
+      document.getElementById("sel-jogo").addEventListener("change", function () {
+        carregarJogoNoForm(Number(this.value));
+      });
+      document.getElementById("sel-p1").addEventListener("change", atualizarResumoPlacar);
+      document.getElementById("sel-p2").addEventListener("change", atualizarResumoPlacar);
+
+      document.querySelectorAll("[data-vencedor]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          vencedorSel = Number(this.getAttribute("data-vencedor"));
+          atualizarResumoPlacar();
+        });
+      });
+
+      document.querySelectorAll("[data-placar]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          placarSel = this.getAttribute("data-placar");
+          atualizarResumoPlacar();
+        });
+      });
+
+      document.getElementById("btn-guardar").addEventListener("click", function () {
+        var msg = document.getElementById("msg");
+        var id = Number(document.getElementById("sel-jogo").value);
+        var p1 = document.getElementById("sel-p1").value || null;
+        var p2 = document.getElementById("sel-p2").value || null;
+        var g = obterJogoPorId(jogos, id);
+        if (!g) return;
+        if (!p1 || !p2 || p1 === p2) {
+          msg.textContent = "Escolhe dois jogadores diferentes.";
+          msg.className = "erro-txt";
+          return;
+        }
+        if (!vencedorSel || !placarSel) {
+          msg.textContent = "Seleciona o vencedor e o resultado (2-0 ou 2-1).";
+          msg.className = "erro-txt";
+          return;
+        }
+        var vencedorSets = 2;
+        var perdedorSets = placarSel === "2-1" ? 1 : 0;
+        g.p1 = p1;
+        g.p2 = p2;
+        g.s1 = vencedorSel === 1 ? vencedorSets : perdedorSets;
+        g.s2 = vencedorSel === 2 ? vencedorSets : perdedorSets;
+        g.estado = "Registado";
+        guardarJogos(jogos);
+        msg.textContent = "Jogo #" + id + " gravado localmente. A aguardar confirmação do Firebase...";
+        msg.className = "";
+      });
+
+      document.getElementById("btn-limpar-resultado").addEventListener("click", function () {
+        var id = Number(document.getElementById("sel-jogo").value);
+        var g = obterJogoPorId(jogos, id);
+        if (!g) return;
+        g.s1 = "";
+        g.s2 = "";
+        g.estado = g.p1 && g.p2 ? "Por jogar · Bo3" : "A aguardar";
+        guardarJogos(jogos);
+        carregarJogoNoForm(id);
+      });
+
+      document.getElementById("btn-repor").addEventListener("click", function () {
+        guardarJogos(clonar(jogosIniciais));
+        preencherSeletoresAdmin();
+      });
+
+      document.getElementById("btn-exportar-json").addEventListener("click", function () {
+        var area = document.getElementById("area-json-teste");
+        area.style.display = "block";
+        area.value = JSON.stringify(jogos, null, 2);
+      });
+
+      document.getElementById("btn-importar-json").addEventListener("click", function () {
+        var area = document.getElementById("area-json-teste");
+        var msg = document.getElementById("msg");
+        if (area.style.display === "none") {
+          area.style.display = "block";
+          return;
+        }
+        try {
+          var parsed = JSON.parse(area.value);
+          var limpos = normalizarListaJogos(parsed);
+          if (!limpos.length) throw new Error("JSON sem jogos válidos.");
+          guardarJogos(limpos);
+          preencherSeletoresAdmin();
+          msg.textContent = "JSON importado.";
+          msg.className = "";
+        } catch (err) {
+          msg.textContent = "JSON inválido: " + err.message;
+          msg.className = "erro-txt";
+        }
+      });
+
+      preencherFiltroEmparceiramentos();
+      ver("classificacao");
+      inicializarFirebase();
+    })();
+  </script>
+</body>
+</html>
